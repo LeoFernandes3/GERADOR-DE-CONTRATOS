@@ -1,17 +1,64 @@
-# 📝 Gerador Automático de Contratos
-Aplicação em Python com interface gráfica para gerar contratos personalizados em lote, a partir de um modelo Word (.docx) e dados organizados em uma planilha Excel (.xlsx). Ideal para empresas, escritórios jurídicos, contadores e quem precisa produzir documentos padronizados de forma rápida e segura.
-🚀 Funcionalidades
-✅ Substituição automática de variáveis no contrato ({{NOME_CLIENTE}}, {{VALOR}}, etc.)
-✅ Leitura de dados de uma planilha .xlsx
-✅ Geração de arquivos .docx e conversão para .pdf
-✅ Interface simples com menus para selecionar arquivos (GUI com tkinter)
-✅ Pronto para ser empacotado como .exe com PyInstaller
+# Gerador Automático de Contratos `.docx` e `.pdf`
 
-A aplicação gera automaticamente contratos personalizados para cada linha da planilha.
-🛠 Tecnologias:
-Python
-tkinter (GUI)
-pandas (manipulação de planilhas)
-jinja2 (template engine)
-python-docx (manipulação de .docx)
-docx2pdf (conversão para PDF – exige Microsoft Word)
+Este repositório fornece uma ferramenta simples em Python com interface gráfica para geração automatizada de contratos personalizados, com base em templates Word e planilhas Excel.
+
+## 🛠 Tecnologias Utilizadas
+- Python 3.8+
+- tkinter (GUI)
+- pandas
+- python-docx
+- jinja2
+- docx2pdf
+
+## 📄 Funcionalidades
+- Substituição de variáveis em um modelo `.docx`
+- Leitura de dados a partir de uma planilha `.xlsx`
+- Geração automática de `.docx` e conversão para `.pdf`
+- Interface gráfica simples para usuários não técnicos
+
+## 📦 Instalação
+
+```bash
+pip install pandas openpyxl python-docx jinja2 docx2pdf
+```
+
+> Para usar a conversão para PDF, o **Microsoft Word precisa estar instalado** no sistema.
+
+## ▶️ Como Usar
+
+1. Execute o script `app_contratos.py`:
+```bash
+python app_contratos.py
+```
+
+2. Selecione:
+   - O arquivo `.docx` de template com variáveis (exemplo em `/assets/`)
+   - A planilha `.xlsx` com os dados
+   - A pasta onde deseja salvar os contratos
+
+3. Os contratos personalizados serão gerados automaticamente em `.docx` e `.pdf`.
+
+## 📂 Estrutura do Projeto
+
+```
+.
+├── app_contratos.py
+├── README.md
+└── assets
+    └── contrato_template_exemplo.docx
+```
+
+## ✅ Exemplo de Variáveis no Template
+
+Use chaves duplas no `.docx` como:
+
+```
+{{SOCIO_ANTIGO_NOME}}, {{CAPITAL_SOCIAL}}, {{DATA_CONTRATO}}, etc.
+```
+
+## 📧 Contato
+
+Projeto mantido para fins educacionais e empresariais.  
+Desenvolvido por [Seu Nome ou Empresa].
+
+---
