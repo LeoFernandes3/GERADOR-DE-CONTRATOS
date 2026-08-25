@@ -124,3 +124,35 @@ qualidade da saída — adicionar um formato novo é adicionar uma entrada em `F
 - **Login e multiusuário.** Ferramenta de uso pessoal por enquanto.
 - **Análise quadro a quadro de vídeo.** O vídeo entra como referência de estilo (5 frames),
   não como análise completa com transcrição de áudio.
+
+## Publicando na Vercel
+
+O app fica numa subpasta do repositório, então há um detalhe de configuração que não é o padrão.
+
+1. Em [vercel.com/new](https://vercel.com/new), importe o repositório `GERADOR-DE-CONTRATOS`.
+2. **Root Directory: `plataforma-conteudo`** — este é o passo que costuma passar batido. Sem
+   ele a Vercel procura o `package.json` na raiz do repo, não acha, e o build falha.
+3. Framework Preset: Next.js (a Vercel detecta sozinha depois do passo 2).
+4. Em **Environment Variables**, adicione `ANTHROPIC_API_KEY` com sua chave.
+5. Deploy.
+
+Cole a chave direto no painel da Vercel — ela nunca deve entrar num commit. O `.gitignore`
+já bloqueia `.env.local`, mas o cuidado vale de qualquer forma.
+
+### Limite de tempo das rotas
+
+As rotas de API estão em `maxDuration = 60`, que é o teto do plano Hobby.
+
+Uma geração leva tipicamente de 30 a 60 segundos (são duas chamadas em sequência, com
+raciocínio estendido e esforço alto). Isso encosta no limite: em material mais pesado, ou num
+roteiro mais longo, a requisição pode estourar os 60s e falhar.
+
+Se acontecer com frequência, as saídas são, em ordem de custo:
+
+- Plano Pro da Vercel, que aceita `maxDuration = 300`.
+- Baixar `effort` de `"high"` para `"medium"` em `src/app/api/*/route.ts` — mais rápido e mais
+  barato, com alguma perda de qualidade no roteiro.
+- Converter as rotas para streaming, que elimina o problema de timeout de vez. É a solução
+  correta a longo prazo e a mais trabalhosa.
+
+Rodando local (`npm run dev`) não existe esse limite.

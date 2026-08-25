@@ -7,7 +7,9 @@ import { FORMATOS_POR_ID } from "@/lib/formats";
 import type { Roteiro, Modo } from "@/lib/types";
 
 export const runtime = "nodejs";
-export const maxDuration = 300;
+// 60s é o teto do plano Hobby da Vercel; acima disso o build falha.
+// Localmente e no plano Pro dá para subir (Pro aceita 300).
+export const maxDuration = 60;
 
 export async function POST(req: Request) {
   if (!temChave()) {
