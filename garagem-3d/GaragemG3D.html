@@ -3,18 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Plataforma 3D — Precificação e Orçamentos</title>
+<title>Garagem 3D — Precificação e Orçamentos</title>
 <style>
 :root{
-  --bg:#f4f6fb; --surface:#ffffff; --surface-2:#fafbff;
-  --text:#111427; --muted:#6b7280; --border:#e5e8f2;
-  --brand:#4f46e5; --brand-dark:#4338ca; --brand-soft:#eef2ff;
-  --green:#0f9d58; --green-soft:#e7f6ee;
-  --amber:#c77700; --amber-soft:#fdf3e2;
-  --red:#d92d20; --red-soft:#fdecea;
-  --blue:#1d6fd0; --blue-soft:#e8f1fd;
-  --radius:14px; --shadow:0 1px 2px rgba(16,24,40,.04), 0 8px 24px rgba(16,24,40,.06);
+  /* Identidade Garagem 3D: preto de oficina, vermelho e creme */
+  --bg:#f6f3ee; --surface:#ffffff; --surface-2:#faf7f2;
+  --text:#17120e; --muted:#6f6357; --border:#e7dfd3;
+  --brand:#c31220; --brand-dark:#a20e1a; --brand-soft:#fdeceb;
+  --ink:#16120f; --ink-2:#241c17; --ink-3:#332821;
+  --creme:#f3e7cf; --creme-2:#cdbfa6; --aco:#8c8378;
+  --green:#0e8a4f; --green-soft:#e6f4ec;
+  --amber:#b96e00; --amber-soft:#fdf1e0;
+  --red:#c31220; --red-soft:#fdeceb;
+  --blue:#1b5fae; --blue-soft:#e8f0fa;
+  --radius:13px; --shadow:0 1px 2px rgba(23,18,14,.05), 0 8px 24px rgba(23,18,14,.07);
   --font:'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  --display:'Arial Black','Arial Bold',Impact,'Segoe UI',sans-serif;
 }
 *{box-sizing:border-box}
 html,body{height:100%}
@@ -25,27 +29,35 @@ h1,h2,h3,h4{margin:0;font-weight:700;letter-spacing:-.01em}
 
 /* ---------- LAYOUT ---------- */
 .app{display:flex;min-height:100vh}
-.sidebar{width:246px;flex:none;background:var(--surface);border-right:1px solid var(--border);
-  display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
-.brand{display:flex;align-items:center;gap:10px;padding:20px 18px 16px}
-.brand .logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#6366f1,#4f46e5);
-  display:grid;place-items:center;color:#fff;font-weight:800;font-size:15px;flex:none}
-.brand b{display:block;font-size:15px;line-height:1.15}
-.brand span{display:block;font-size:12px;color:var(--muted)}
+.sidebar{width:250px;flex:none;background:var(--ink);border-right:1px solid #000;
+  display:flex;flex-direction:column;position:sticky;top:0;height:100vh;
+  background-image:linear-gradient(180deg,#1c1713 0,#16120f 100%)}
+.brand{display:flex;align-items:center;gap:11px;padding:18px 16px 14px;border-bottom:1px solid rgba(243,231,207,.1)}
+.brand .logo{width:44px;height:44px;flex:none;border-radius:50%;overflow:hidden;display:grid;place-items:center;
+  background:#0d0b09;box-shadow:0 0 0 2px var(--brand), 0 2px 8px rgba(0,0,0,.5)}
+.brand .logo svg,.brand .logo img{width:100%;height:100%;object-fit:cover;display:block}
+.brand b{display:block;font-size:15.5px;line-height:1.15;color:var(--creme);font-family:var(--display);letter-spacing:.02em}
+.brand span{display:block;font-size:9.5px;color:var(--aco);text-transform:uppercase;letter-spacing:.09em;
+  margin-top:3px;white-space:nowrap}
 .nav{padding:6px 10px;display:flex;flex-direction:column;gap:2px}
-.nav a{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:10px;color:#3d4257;
+.nav a{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:9px;color:#c9bda9;
   font-weight:600;font-size:14.5px;transition:.15s}
 .nav a svg{width:19px;height:19px;flex:none;opacity:.7}
-.nav a:hover{background:var(--surface-2);color:var(--text)}
-.nav a.active{background:var(--brand-soft);color:var(--brand-dark)}
+.nav a:hover{background:rgba(243,231,207,.08);color:var(--creme)}
+.nav a.active{background:var(--brand);color:#fff;box-shadow:0 2px 8px rgba(195,18,32,.35)}
 .nav a.active svg{opacity:1}
-.nav-sep{height:1px;background:var(--border);margin:10px 12px}
-.side-foot{margin-top:auto;padding:14px 18px;font-size:11.5px;color:var(--muted);line-height:1.5}
+.nav-sep{height:1px;background:rgba(243,231,207,.12);margin:10px 12px}
+.side-foot{margin-top:auto;padding:14px 16px;font-size:11.5px;color:#8a8073;line-height:1.55;
+  border-top:1px solid rgba(243,231,207,.1)}
+.conexao{display:flex;align-items:center;gap:7px;font-weight:600;color:var(--creme);margin-bottom:5px}
+.conexao i{width:8px;height:8px;border-radius:50%;background:var(--aco);flex:none}
+.conexao.on i{background:#2fb96a;box-shadow:0 0 0 3px rgba(47,185,106,.2)}
+.conexao.off i{background:var(--amber);box-shadow:0 0 0 3px rgba(185,110,0,.2)}
 
 .main{flex:1;min-width:0;display:flex;flex-direction:column}
-.topbar{position:sticky;top:0;z-index:20;background:rgba(244,246,251,.86);backdrop-filter:blur(8px);
+.topbar{position:sticky;top:0;z-index:20;background:rgba(246,243,238,.9);backdrop-filter:blur(8px);
   border-bottom:1px solid var(--border);padding:16px 28px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.topbar h1{font-size:21px}
+.topbar h1{font-size:21px;font-family:var(--display);letter-spacing:.01em}
 .topbar p{margin:2px 0 0;color:var(--muted);font-size:13.5px}
 .topbar .acts{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
 .content{padding:24px 28px 60px;max-width:1180px;width:100%}
@@ -66,13 +78,13 @@ h1,h2,h3,h4{margin:0;font-weight:700;letter-spacing:-.01em}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 15px;border-radius:10px;
   border:1px solid var(--border);background:var(--surface);font-weight:600;font-size:14px;cursor:pointer;transition:.15s;white-space:nowrap}
-.btn:hover{background:var(--surface-2);border-color:#d6dae8}
+.btn:hover{background:var(--surface-2);border-color:#d8ccbb}
 .btn svg{width:16px;height:16px}
 .btn-primary{background:var(--brand);border-color:var(--brand);color:#fff}
 .btn-primary:hover{background:var(--brand-dark);border-color:var(--brand-dark)}
 .btn-ghost{background:transparent;border-color:transparent;color:var(--muted)}
 .btn-ghost:hover{background:var(--surface-2);color:var(--text)}
-.btn-danger{color:var(--red);border-color:#f5c6c2;background:#fff}
+.btn-danger{color:var(--red);border-color:#eec4c1;background:#fff}
 .btn-danger:hover{background:var(--red-soft)}
 .btn-sm{padding:6px 11px;font-size:13px;border-radius:8px}
 .btn-block{width:100%}
@@ -82,7 +94,7 @@ label.f > span{display:block;font-size:12.5px;font-weight:600;color:#4a5068;marg
 label.f .hint{font-weight:500;color:var(--muted)}
 .inp,select.inp,textarea.inp{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:10px;
   background:#fff;outline:none;transition:.15s}
-.inp:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(79,70,229,.12)}
+.inp:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(195,18,32,.13)}
 .inp[readonly]{background:var(--surface-2);color:var(--muted)}
 textarea.inp{resize:vertical;min-height:78px}
 .inp-group{display:flex;align-items:stretch}
@@ -106,9 +118,9 @@ textarea.inp{resize:vertical;min-height:78px}
 
 .tag{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;font-size:11.5px;font-weight:700;
   text-transform:uppercase;letter-spacing:.03em}
-.tag-fdm{background:var(--blue-soft);color:var(--blue)}
-.tag-resina{background:#f3e8ff;color:#7c3aed}
-.tag-rascunho{background:#eef0f6;color:#5b6178}
+.tag-fdm{background:#efe7d8;color:#6d5b41}
+.tag-resina{background:var(--blue-soft);color:var(--blue)}
+.tag-rascunho{background:#efeae2;color:#6f6357}
 .tag-enviado{background:var(--blue-soft);color:var(--blue)}
 .tag-aprovado{background:var(--green-soft);color:var(--green)}
 .tag-recusado{background:var(--red-soft);color:var(--red)}
@@ -124,21 +136,25 @@ tbody tr:hover{background:var(--surface-2)}
 
 .stat{padding:18px}
 .stat .lbl{font-size:12.5px;color:var(--muted);font-weight:600;display:flex;align-items:center;gap:7px}
-.stat .val{font-size:26px;font-weight:800;margin-top:8px;letter-spacing:-.02em}
+.stat .val{font-size:26px;font-weight:800;margin-top:8px;letter-spacing:-.02em;font-family:var(--display)}
 .stat .sub{font-size:12.5px;color:var(--muted);margin-top:4px}
 .stat .ico{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand)}
 .stat .ico svg{width:17px;height:17px}
 
+.logo-previa{width:64px;height:64px;flex:none;border-radius:50%;overflow:hidden;background:#0d0b09;
+  box-shadow:0 0 0 2px var(--brand)}
+.logo-previa svg,.logo-previa img{width:100%;height:100%;object-fit:cover;display:block}
 .empty{padding:44px 20px;text-align:center;color:var(--muted)}
 .empty svg{width:38px;height:38px;opacity:.35;margin-bottom:10px}
 .empty p{margin:0 0 14px}
 
 /* Resumo da precificação */
 .summary{position:sticky;top:88px}
-.sum-hero{background:linear-gradient(135deg,#4f46e5,#6366f1);color:#fff;padding:20px;border-radius:var(--radius) var(--radius) 0 0}
-.sum-hero .lbl{font-size:12.5px;opacity:.85;font-weight:600}
-.sum-hero .big{font-size:33px;font-weight:800;letter-spacing:-.025em;margin-top:3px}
-.sum-hero .unit{font-size:13.5px;opacity:.9;margin-top:6px}
+.sum-hero{background:linear-gradient(135deg,#1d1713,#33281f);color:var(--creme);padding:20px;
+  border-radius:var(--radius) var(--radius) 0 0;border-bottom:4px solid var(--brand);position:relative}
+.sum-hero .lbl{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.11em;color:var(--creme-2)}
+.sum-hero .big{font-size:33px;font-weight:800;letter-spacing:-.025em;margin-top:5px;font-family:var(--display);color:#fff}
+.sum-hero .unit{font-size:13.5px;color:var(--creme-2);margin-top:6px}
 .sum-list{padding:6px 18px 4px}
 .sum-list .li{display:flex;align-items:center;gap:10px;padding:8px 0;font-size:14px}
 .sum-list .li .k{color:var(--muted)}
@@ -173,12 +189,15 @@ tbody tr:hover{background:var(--surface-2)}
 /* Documento do orçamento */
 .doc{background:#fff;border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);
   padding:38px 40px;max-width:850px}
-.doc-head{display:flex;gap:20px;align-items:flex-start;border-bottom:2px solid var(--text);padding-bottom:18px}
-.doc-head .co b{font-size:19px;display:block}
+.doc-head{display:flex;gap:20px;align-items:flex-start;border-bottom:4px solid var(--brand);padding-bottom:18px}
+.doc-head .marca{display:flex;gap:14px;align-items:center}
+.doc-head .marca .emblema{width:66px;height:66px;flex:none;border-radius:50%;overflow:hidden;background:#0d0b09}
+.doc-head .marca .emblema svg,.doc-head .marca .emblema img{width:100%;height:100%;object-fit:cover;display:block}
+.doc-head .co b{font-size:20px;display:block;font-family:var(--display);letter-spacing:.01em}
 .doc-head .co p{margin:3px 0 0;font-size:13px;color:var(--muted);line-height:1.55}
 .doc-head .meta{margin-left:auto;text-align:right}
-.doc-head .meta .t{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
-.doc-head .meta .n{font-size:22px;font-weight:800;margin-top:2px}
+.doc-head .meta .t{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--brand);font-weight:800}
+.doc-head .meta .n{font-size:23px;font-weight:800;margin-top:2px;font-family:var(--display)}
 .doc-head .meta p{margin:5px 0 0;font-size:13px;color:var(--muted)}
 .doc-sec{margin-top:26px}
 .doc-sec h4{font-size:11.5px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin-bottom:8px}
@@ -189,7 +208,7 @@ tbody tr:hover{background:var(--surface-2)}
 .doc .totals{margin-left:auto;width:290px;margin-top:16px}
 .doc .totals .li{display:flex;padding:7px 0;font-size:14.5px}
 .doc .totals .li .v{margin-left:auto;font-variant-numeric:tabular-nums}
-.doc .totals .li.grand{border-top:2px solid var(--text);margin-top:6px;padding-top:11px;font-size:19px;font-weight:800}
+.doc .totals .li.grand{border-top:3px solid var(--brand);margin-top:6px;padding-top:11px;font-size:19px;font-weight:800}
 .doc .obs{white-space:pre-wrap;font-size:14px;line-height:1.65;color:#3d4257}
 .doc-foot{margin-top:30px;padding-top:16px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);text-align:center;line-height:1.6}
 
@@ -227,8 +246,8 @@ tbody tr:hover{background:var(--surface-2)}
 <div class="app">
   <aside class="sidebar">
     <div class="brand">
-      <div class="logo">3D</div>
-      <div class="txt"><b id="brandName">Plataforma 3D</b><span>Preços &amp; Orçamentos</span></div>
+      <div class="logo" id="logoMarca"></div>
+      <div class="txt"><b id="brandName">Garagem 3D</b><span>Preços &amp; Orçamentos</span></div>
     </div>
     <nav class="nav" id="nav">
       <a href="#/dashboard" data-r="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg><span>Dashboard</span></a>
@@ -239,7 +258,7 @@ tbody tr:hover{background:var(--surface-2)}
       <a href="#/impressoras" data-r="impressoras"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg><span>Impressoras</span></a>
       <a href="#/configuracoes" data-r="configuracoes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Configurações</span></a>
     </nav>
-    <div class="side-foot">Seus dados ficam salvos<br>neste computador.</div>
+    <div class="side-foot" id="statusConexao"></div>
   </aside>
   <div class="main">
     <header class="topbar no-print">
@@ -253,13 +272,14 @@ tbody tr:hover{background:var(--surface-2)}
 <div id="modalRoot"></div>
 <script>
 /* =========================================================
-   PLATAFORMA 3D — Precificação e Orçamentos
-   Aplicação de arquivo único. Os dados são salvos no
-   navegador (localStorage) deste computador.
+   GARAGEM 3D (G3D) — Precificação e Orçamentos
+   Funciona de dois jeitos:
+   1) Aberto direto do arquivo  -> dados no próprio navegador
+   2) Servido por servidor.py   -> dados no banco SQLite (API)
    ========================================================= */
 
 /* ---------- utilitários ---------- */
-var DB_KEY = 'plataforma3d.v1';
+var DB_KEY = 'garagem3d.v1';
 var $ = function (s, r) { return (r || document).querySelector(s); };
 var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 var uid = function () { return Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4); };
@@ -301,6 +321,23 @@ function esc(s) {
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
+/* Emblema G3D desenhado em SVG (substituído pela logo real se enviada em Configurações) */
+function emblemaSVG() {
+  return '<svg viewBox="0 0 100 100" role="img" aria-label="Garagem 3D">' +
+    '<circle cx="50" cy="50" r="50" fill="#12100e"/>' +
+    '<circle cx="50" cy="50" r="45" fill="none" stroke="#4c463d" stroke-width="7" stroke-dasharray="5.5 4"/>' +
+    '<circle cx="50" cy="50" r="39" fill="#12100e"/>' +
+    '<text x="50" y="45" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-size="25" font-weight="900" fill="#f3e7cf">' +
+      'G<tspan fill="#e11d2a">3</tspan>D</text>' +
+    '<rect x="5" y="52" width="90" height="15" rx="2" fill="#c31220"/>' +
+    '<text x="50" y="63" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.4" font-weight="bold" fill="#fff">GARAGEM 3D</text>' +
+    '</svg>';
+}
+function marcaHTML(classe) {
+  var c = DB.config || {};
+  return '<div class="' + classe + '">' + (c.logo ? '<img src="' + esc(c.logo) + '" alt="Logo">' : emblemaSVG()) + '</div>';
+}
+
 function toast(msg, kind) {
   var t = document.createElement('div');
   t.className = 'toast' + (kind ? ' ' + kind : '');
@@ -314,9 +351,9 @@ function seed() {
   var d = hoje();
   return {
     config: {
-      empresa: 'Studio Maker 3D',
-      cnpj: '', responsavel: 'Leonardo',
-      telefone: '(11) 98888-7777', email: 'contato@studiomaker3d.com.br',
+      empresa: 'Garagem 3D',
+      cnpj: '', responsavel: '', logo: '',
+      telefone: '(11) 90000-0000', email: 'contato@garagem3d.com.br',
       kwh: 0.95, maoObraHora: 45, margem: 60, imposto: 6, falha: 8,
       prazo: '7 dias úteis', validade: 15,
       pagamento: '50% na aprovação e 50% na entrega. PIX, cartão ou boleto.'
@@ -367,19 +404,131 @@ function seed() {
   };
 }
 
-/* ---------- armazenamento ---------- */
+/* =========================================================
+   ARMAZENAMENTO
+   MODO 'servidor' -> API REST + banco SQLite (servidor.py)
+   MODO 'local'    -> navegador deste computador (localStorage)
+   ========================================================= */
 var DB;
-function load() {
-  try {
-    var raw = localStorage.getItem(DB_KEY);
-    if (raw) { DB = JSON.parse(raw); }
-  } catch (e) { DB = null; }
-  if (!DB || !DB.config) { DB = seed(); save(); }
+var MODO = 'local';
+var API = /^https?:$/.test(location.protocol) ? '/api' : null;
+
+function normalizar() {
+  if (!DB || !DB.config) DB = seed();
   ['impressoras', 'materiais', 'orcamentos'].forEach(function (k) { if (!Array.isArray(DB[k])) DB[k] = []; });
+  DB.orcamentos.forEach(function (o) { if (!Array.isArray(o.itens)) o.itens = []; });
 }
-function save() {
+function save() {                     // usado apenas no modo local
   try { localStorage.setItem(DB_KEY, JSON.stringify(DB)); }
   catch (e) { toast('Não foi possível salvar os dados neste navegador.', 'err'); }
+}
+function carregarLocal() {
+  try { var raw = localStorage.getItem(DB_KEY); if (raw) DB = JSON.parse(raw); } catch (e) { DB = null; }
+  if (!DB || !DB.config) { DB = seed(); normalizar(); save(); }
+  normalizar();
+}
+
+/* chamada à API; qualquer falha derruba a interface para o modo local */
+function req(metodo, rota, corpo) {
+  return fetch(API + rota, {
+    method: metodo,
+    headers: { 'Content-Type': 'application/json' },
+    body: corpo === undefined ? null : JSON.stringify(corpo)
+  }).then(function (r) {
+    if (!r.ok) return r.text().then(function (t) { throw new Error(t || ('HTTP ' + r.status)); });
+    return r.status === 204 ? null : r.json();
+  });
+}
+
+function iniciarDados(pronto) {
+  if (!API) { MODO = 'local'; carregarLocal(); return pronto(); }
+  req('GET', '/dados').then(function (d) {
+    MODO = 'servidor'; DB = d; normalizar(); pronto();
+  }).catch(function () {
+    MODO = 'local'; carregarLocal();
+    toast('Servidor não encontrado — usando os dados deste navegador.', 'err');
+    pronto();
+  });
+}
+
+/* Camada única de gravação usada por todas as telas.
+   Atualiza a memória na hora (interface instantânea) e envia ao servidor. */
+var Dados = {
+  falhou: function (e) {
+    console.error(e);
+    toast('ATENÇÃO: a última alteração NÃO foi salva. Verifique se o servidor está ligado e refaça.', 'err');
+    var el = $('#statusConexao');
+    if (el) el.innerHTML = '<div class="conexao off"><i></i>Sem resposta do servidor</div>' +
+      'A última alteração não foi gravada. Recarregue a página quando o servidor voltar.';
+  },
+  enviar: function (metodo, rota, corpo, cb) {
+    if (MODO === 'local') { save(); if (cb) cb(null); return; }
+    var self = this;
+    req(metodo, rota, corpo).then(function (r) { if (cb) cb(r); }).catch(function (e) { self.falhou(e); });
+  },
+  salvarConfig: function (cb) { this.enviar('PUT', '/config', DB.config, cb); },
+  salvarMaterial: function (m, novo, cb) {
+    if (novo) DB.materiais.push(m);
+    this.enviar(novo ? 'POST' : 'PUT', novo ? '/materiais' : '/materiais/' + m.id, m, cb);
+  },
+  excluirMaterial: function (id, cb) {
+    DB.materiais = DB.materiais.filter(function (x) { return x.id !== id; });
+    this.enviar('DELETE', '/materiais/' + id, undefined, cb);
+  },
+  salvarImpressora: function (i, novo, cb) {
+    if (novo) DB.impressoras.push(i);
+    this.enviar(novo ? 'POST' : 'PUT', novo ? '/impressoras' : '/impressoras/' + i.id, i, cb);
+  },
+  excluirImpressora: function (id, cb) {
+    DB.impressoras = DB.impressoras.filter(function (x) { return x.id !== id; });
+    this.enviar('DELETE', '/impressoras/' + id, undefined, cb);
+  },
+  criarOrcamento: function (o, cb) {
+    if (MODO === 'local') { o.numero = proxNumero(); DB.orcamentos.push(o); save(); return cb(o); }
+    var self = this;
+    req('POST', '/orcamentos', o).then(function (r) {   // o número vem do servidor
+      DB.orcamentos.push(r); cb(r);
+    }).catch(function (e) { self.falhou(e); });
+  },
+  salvarOrcamento: function (o, cb) { this.enviar('PUT', '/orcamentos/' + o.id, o, cb); },
+  excluirOrcamento: function (id, cb) {
+    DB.orcamentos = DB.orcamentos.filter(function (x) { return x.id !== id; });
+    this.enviar('DELETE', '/orcamentos/' + id, undefined, cb);
+  },
+  duplicarOrcamento: function (id, cb) {
+    var base = byId(DB.orcamentos, id);
+    if (MODO === 'local') {
+      var novo = JSON.parse(JSON.stringify(base));
+      novo.id = uid(); novo.numero = proxNumero(); novo.data = hoje(); novo.status = 'rascunho';
+      novo.itens.forEach(function (i) { i.id = uid(); });
+      DB.orcamentos.push(novo); save(); return cb(novo);
+    }
+    var self = this;
+    req('POST', '/orcamentos/' + id + '/duplicar').then(function (r) {
+      DB.orcamentos.push(r); cb(r);
+    }).catch(function (e) { self.falhou(e); });
+  },
+  restaurar: function (dados, cb) {
+    if (MODO === 'local') { DB = dados; normalizar(); save(); return cb(); }
+    var self = this;
+    req('POST', '/restaurar', dados).then(function (r) { DB = r; normalizar(); cb(); })
+      .catch(function (e) { self.falhou(e); });
+  },
+  recomecar: function (cb) {
+    if (MODO === 'local') { DB = seed(); normalizar(); save(); return cb(); }
+    var self = this;
+    req('POST', '/recomecar').then(function (r) { DB = r; normalizar(); cb(); })
+      .catch(function (e) { self.falhou(e); });
+  }
+};
+
+function pintarConexao() {
+  var el = $('#statusConexao');
+  if (MODO === 'servidor') {
+    el.innerHTML = '<div class="conexao on"><i></i>Servidor conectado</div>Dados salvos no banco da loja.';
+  } else {
+    el.innerHTML = '<div class="conexao off"><i></i>Modo local</div>Dados salvos apenas neste navegador. Faça cópias de segurança.';
+  }
 }
 function proxNumero() {
   var max = 1000;
@@ -535,8 +684,8 @@ function viewDashboard(root) {
   var html = '<div class="grid g4" style="margin-bottom:16px">' +
     stat('Vendas aprovadas', money(aprov), cont.aprovado + ' orçamento(s) fechado(s)', iCheck, ['#0f9d58', '#e7f6ee']) +
     stat('Aguardando resposta', money(aberto), (cont.enviado + cont.rascunho) + ' em aberto', iClock, ['#c77700', '#fdf3e2']) +
-    stat('Lucro estimado', money(lucro), 'sobre os pedidos aprovados', iUp, ['#4f46e5', '#eef2ff']) +
-    stat('Ticket médio', money(ticket), 'por orçamento aprovado', iDoc, ['#1d6fd0', '#e8f1fd']) +
+    stat('Lucro estimado', money(lucro), 'sobre os pedidos aprovados', iUp, ['#c31220', '#fdeceb']) +
+    stat('Ticket médio', money(ticket), 'por orçamento aprovado', iDoc, ['#4a4038', '#efe9e1']) +
     '</div>';
 
   html += '<div class="split dash">';
@@ -843,7 +992,8 @@ function gerarOrcamento(existente) {
       corpo: resumo + '<label class="f"><span>Escolha o orçamento</span><select class="inp" name="id">' + op + '</select></label>',
       onOk: function (dd) {
         var o = byId(DB.orcamentos, dd.id);
-        o.itens.push(item); save();
+        o.itens.push(item);
+        Dados.salvarOrcamento(o);
         toast('Peça adicionada ao orçamento #' + o.numero, 'ok');
         go('#/orcamento/' + o.id);
       }
@@ -863,12 +1013,13 @@ function gerarOrcamento(existente) {
     onOk: function (dd) {
       if (!dd.cliente.trim()) { toast('Informe o nome do cliente.', 'err'); return false; }
       var o = {
-        id: uid(), numero: proxNumero(), cliente: dd.cliente.trim(), contato: dd.contato.trim(),
+        id: uid(), numero: 0, cliente: dd.cliente.trim(), contato: dd.contato.trim(),
         data: dd.data || hoje(), prazo: dd.prazo, obs: dd.obs, status: 'rascunho', desconto: 0, itens: [item]
       };
-      DB.orcamentos.push(o); save();
-      toast('Orçamento #' + o.numero + ' criado!', 'ok');
-      go('#/orcamento/' + o.id);
+      Dados.criarOrcamento(o, function (criado) {
+        toast('Orçamento #' + criado.numero + ' criado!', 'ok');
+        go('#/orcamento/' + criado.id);
+      });
     }
   });
 }
@@ -931,21 +1082,18 @@ function viewOrcamentos(root) {
   $('#fStatus').onchange = function () { filtroOrc.status = this.value; viewOrcamentos(root); };
   $$('[data-dup]', root).forEach(function (b) {
     b.onclick = function () {
-      var o = byId(DB.orcamentos, b.getAttribute('data-dup'));
-      var novo = JSON.parse(JSON.stringify(o));
-      novo.id = uid(); novo.numero = proxNumero(); novo.data = hoje(); novo.status = 'rascunho';
-      novo.itens.forEach(function (i) { i.id = uid(); });
-      DB.orcamentos.push(novo); save();
-      toast('Orçamento duplicado como #' + novo.numero, 'ok');
-      go('#/orcamento/' + novo.id);
+      Dados.duplicarOrcamento(b.getAttribute('data-dup'), function (novo) {
+        toast('Orçamento duplicado como #' + novo.numero, 'ok');
+        go('#/orcamento/' + novo.id);
+      });
     };
   });
   $$('[data-del]', root).forEach(function (b) {
     b.onclick = function () {
       var o = byId(DB.orcamentos, b.getAttribute('data-del'));
       confirmar('Excluir o orçamento #' + o.numero + ' de ' + (o.cliente || 'sem nome') + '? Essa ação não pode ser desfeita.', function () {
-        DB.orcamentos = DB.orcamentos.filter(function (x) { return x.id !== o.id; });
-        save(); toast('Orçamento excluído'); viewOrcamentos(root);
+        Dados.excluirOrcamento(o.id);
+        toast('Orçamento excluído'); viewOrcamentos(root);
       });
     };
   });
@@ -968,8 +1116,8 @@ function docHTML(o, paraArquivo) {
   });
 
   return '<div class="doc" id="docOrc">' +
-    '<div class="doc-head"><div class="co"><b>' + esc(c.empresa || 'Minha empresa') + '</b>' +
-      '<p>' + [c.responsavel, c.telefone, c.email, c.cnpj ? 'CNPJ ' + c.cnpj : ''].filter(Boolean).map(esc).join('<br>') + '</p></div>' +
+    '<div class="doc-head"><div class="marca">' + marcaHTML('emblema') + '<div class="co"><b>' + esc(c.empresa || 'Minha empresa') + '</b>' +
+      '<p>' + [c.responsavel, c.telefone, c.email, c.cnpj ? 'CNPJ ' + c.cnpj : ''].filter(Boolean).map(esc).join('<br>') + '</p></div></div>' +
       '<div class="meta"><div class="t">Orçamento</div><div class="n">#' + o.numero + '</div>' +
       '<p>Emitido em ' + dataBR(o.data) + '<br>Válido por ' + num(c.validade) + ' dias</p></div></div>' +
 
@@ -1110,7 +1258,8 @@ function viewOrcamento(root, id) {
       b.onclick = function () {
         var novos = lerItens();
         novos.splice(+b.getAttribute('data-rm'), 1);
-        o.itens = novos; save(); viewOrcamento(root, id);
+        o.itens = novos;
+        Dados.salvarOrcamento(o); viewOrcamento(root, id);
       };
     });
     $('#btnItem').onclick = function () {
@@ -1123,15 +1272,15 @@ function viewOrcamento(root, id) {
           if (!d.nome.trim()) { toast('Informe o nome do item.', 'err'); return false; }
           o.itens = lerItens();
           o.itens.push({ id: uid(), nome: d.nome.trim(), tipo: 'fdm', qtd: Math.max(1, num(d.qtd)), unitario: num(d.unitario), custoUnit: 0, detalhe: {} });
-          save(); viewOrcamento(root, id);
+          Dados.salvarOrcamento(o); viewOrcamento(root, id);
         }
       });
     };
     $('#btnCancelar').onclick = function () { modoEdicao = false; viewOrcamento(root, id); };
     $('#btnExcluir').onclick = function () {
       confirmar('Excluir o orçamento #' + o.numero + '? Essa ação não pode ser desfeita.', function () {
-        DB.orcamentos = DB.orcamentos.filter(function (x) { return x.id !== o.id; });
-        save(); modoEdicao = false; toast('Orçamento excluído'); go('#/orcamentos');
+        Dados.excluirOrcamento(o.id);
+        modoEdicao = false; toast('Orçamento excluído'); go('#/orcamentos');
       });
     };
     form.onsubmit = function (e) {
@@ -1143,12 +1292,16 @@ function viewOrcamento(root, id) {
       o.desconto = num($('[name=desconto]', form).value);
       o.obs = $('[name=obs]', form).value;
       o.itens = lerItens();
-      save(); modoEdicao = false; toast('Alterações salvas', 'ok');
+      Dados.salvarOrcamento(o);
+      modoEdicao = false; toast('Alterações salvas', 'ok');
       viewOrcamento(root, id);
     };
   }
 
-  $('#selStatus').onchange = function () { o.status = this.value; save(); toast('Status: ' + STATUS[o.status], 'ok'); viewOrcamento(root, id); };
+  $('#selStatus').onchange = function () {
+    o.status = this.value; Dados.salvarOrcamento(o);
+    toast('Status: ' + STATUS[o.status], 'ok'); viewOrcamento(root, id);
+  };
   $('#btnEditar').onclick = function () { modoEdicao = !modoEdicao; viewOrcamento(root, id); };
   $('#btnImprimir').onclick = function () { if (modoEdicao) { modoEdicao = false; viewOrcamento(root, id); } setTimeout(function () { window.print(); }, 60); };
   $('#btnPdf').onclick = function () {
@@ -1236,9 +1389,10 @@ function viewMateriais(root) {
         '<label class="f" style="margin-bottom:0"><span>Observações <span class="hint">(opcional)</span></span><input class="inp" name="obs" value="' + esc(m.obs || '') + '"></label>',
       onOk: function (d) {
         if (!d.nome.trim()) { toast('Informe o nome do material.', 'err'); return false; }
-        if (m.id) { Object.assign(m, { nome: d.nome.trim(), marca: d.marca.trim(), tipo: d.tipo, preco: num(d.preco), obs: d.obs.trim() }); }
-        else { DB.materiais.push({ id: uid(), nome: d.nome.trim(), marca: d.marca.trim(), tipo: d.tipo, preco: num(d.preco), obs: d.obs.trim() }); }
-        save(); toast('Material salvo', 'ok'); viewMateriais(root);
+        var dados = { nome: d.nome.trim(), marca: d.marca.trim(), tipo: d.tipo, preco: num(d.preco), obs: d.obs.trim() };
+        if (m.id) { Object.assign(m, dados); Dados.salvarMaterial(m, false); }
+        else { dados.id = uid(); Dados.salvarMaterial(dados, true); }
+        toast('Material salvo', 'ok'); viewMateriais(root);
       }
     });
   }
@@ -1248,8 +1402,8 @@ function viewMateriais(root) {
     b.onclick = function () {
       var m = byId(DB.materiais, b.getAttribute('data-del'));
       confirmar('Excluir o material "' + m.nome + '"?', function () {
-        DB.materiais = DB.materiais.filter(function (x) { return x.id !== m.id; });
-        save(); toast('Material excluído'); viewMateriais(root);
+        Dados.excluirMaterial(m.id);
+        toast('Material excluído'); viewMateriais(root);
       });
     };
   });
@@ -1311,8 +1465,9 @@ function viewImpressoras(root) {
       onOk: function (d) {
         if (!d.nome.trim()) { toast('Informe o nome da impressora.', 'err'); return false; }
         var dados = { nome: d.nome.trim(), tipo: d.tipo, custoHora: num(d.custoHora), potencia: num(d.potencia), valor: num(d.valor), vida: num(d.vida), obs: d.obs.trim() };
-        if (p.id) Object.assign(p, dados); else { dados.id = uid(); DB.impressoras.push(dados); }
-        save(); toast('Impressora salva', 'ok'); viewImpressoras(root);
+        if (p.id) { Object.assign(p, dados); Dados.salvarImpressora(p, false); }
+        else { dados.id = uid(); Dados.salvarImpressora(dados, true); }
+        toast('Impressora salva', 'ok'); viewImpressoras(root);
       }
     });
     $('#ihCalc', m.form).onclick = function () {
@@ -1328,8 +1483,8 @@ function viewImpressoras(root) {
     b.onclick = function () {
       var i = byId(DB.impressoras, b.getAttribute('data-del'));
       confirmar('Excluir a impressora "' + i.nome + '"?', function () {
-        DB.impressoras = DB.impressoras.filter(function (x) { return x.id !== i.id; });
-        save(); toast('Impressora excluída'); viewImpressoras(root);
+        Dados.excluirImpressora(i.id);
+        toast('Impressora excluída'); viewImpressoras(root);
       });
     };
   });
@@ -1349,7 +1504,15 @@ function viewConfig(root) {
       '<div class="row r3"><label class="f"><span>Telefone</span><input class="inp" name="telefone" value="' + esc(c.telefone || '') + '"></label>' +
       '<label class="f"><span>E-mail</span><input class="inp" name="email" value="' + esc(c.email || '') + '"></label>' +
       '<label class="f"><span>CNPJ / CPF <span class="hint">(opcional)</span></span><input class="inp" name="cnpj" value="' + esc(c.cnpj || '') + '"></label></div>' +
-      '<label class="f" style="margin-bottom:0"><span>Condições de pagamento</span><textarea class="inp" name="pagamento">' + esc(c.pagamento || '') + '</textarea></label>' +
+      '<label class="f"><span>Condições de pagamento</span><textarea class="inp" name="pagamento">' + esc(c.pagamento || '') + '</textarea></label>' +
+      '<label class="f" style="margin-bottom:6px"><span>Logotipo <span class="hint">(aparece na tela e no orçamento)</span></span></label>' +
+      '<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">' +
+        '<div class="logo-previa">' + (c.logo ? '<img src="' + esc(c.logo) + '" alt="Logo">' : emblemaSVG()) + '</div>' +
+        '<button type="button" class="btn" id="btnLogo">Enviar minha logo</button>' +
+        (c.logo ? '<button type="button" class="btn btn-ghost" id="btnLogoRemover">Usar o emblema padrão</button>' : '') +
+        '<input type="file" id="arqLogo" accept="image/*" style="display:none">' +
+        '<span style="font-size:12.5px;color:var(--muted)">PNG ou JPG quadrado, até 1 MB.</span>' +
+      '</div>' +
     '</div></div>' +
 
     '<div class="card"><div class="card-h"><div><h3>Valores padrão</h3><div class="sub">Já vêm preenchidos em cada nova precificação</div></div></div><div class="card-b">' +
@@ -1386,15 +1549,31 @@ function viewConfig(root) {
     $$('[name]', this).forEach(function (el) { d[el.name] = el.value; });
     ['empresa', 'responsavel', 'telefone', 'email', 'cnpj', 'pagamento', 'prazo'].forEach(function (k) { c[k] = d[k].trim(); });
     ['kwh', 'maoObraHora', 'falha', 'margem', 'imposto', 'validade'].forEach(function (k) { c[k] = num(d[k]); });
-    save(); PF = null;
-    $('#brandName').textContent = c.empresa || 'Plataforma 3D';
+    Dados.salvarConfig();
+    PF = null;
+    pintarMarca();
     toast('Configurações salvas', 'ok');
+  };
+  $('#btnLogo').onclick = function () { $('#arqLogo').click(); };
+  if ($('#btnLogoRemover')) $('#btnLogoRemover').onclick = function () {
+    c.logo = ''; Dados.salvarConfig(); pintarMarca(); toast('Emblema padrão restaurado', 'ok'); viewConfig(root);
+  };
+  $('#arqLogo').onchange = function () {
+    var f = this.files[0]; if (!f) return;
+    if (f.size > 1024 * 1024) return toast('Imagem muito grande. Use um arquivo de até 1 MB.', 'err');
+    var r = new FileReader();
+    r.onload = function () {
+      c.logo = r.result;
+      Dados.salvarConfig(); pintarMarca();
+      toast('Logo atualizada!', 'ok'); viewConfig(root);
+    };
+    r.readAsDataURL(f);
   };
   $('#btnBackup').onclick = function () {
     var blob = new Blob([JSON.stringify(DB, null, 2)], { type: 'application/json' });
     var a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'backup-plataforma3d-' + hoje() + '.json';
+    a.download = 'backup-garagem3d-' + hoje() + '.json';
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
     toast('Cópia de segurança baixada', 'ok');
@@ -1407,15 +1586,20 @@ function viewConfig(root) {
       try {
         var d = JSON.parse(r.result);
         if (!d.config) throw new Error('formato');
-        DB = d; save(); toast('Dados restaurados!', 'ok'); location.hash = '#/dashboard'; rota();
+        Dados.restaurar(d, function () {
+          pintarMarca(); toast('Dados restaurados!', 'ok');
+          location.hash = '#/dashboard'; rota();
+        });
       } catch (e) { toast('Arquivo inválido.', 'err'); }
     };
     r.readAsText(f);
   };
   $('#btnZerar').onclick = function () {
     confirmar('Isso apaga todos os orçamentos, materiais e impressoras e recarrega os dados de exemplo. Continuar?', function () {
-      DB = seed(); save(); PF = null; toast('Dados de exemplo recarregados', 'ok');
-      location.hash = '#/dashboard'; rota();
+      Dados.recomecar(function () {
+        PF = null; pintarMarca(); toast('Dados de exemplo recarregados', 'ok');
+        location.hash = '#/dashboard'; rota();
+      });
     });
   };
 }
@@ -1423,6 +1607,13 @@ function viewConfig(root) {
 /* =========================================================
    ROTEADOR
    ========================================================= */
+function pintarMarca() {
+  var c = DB.config || {};
+  $('#brandName').textContent = c.empresa || 'Garagem 3D';
+  $('#logoMarca').innerHTML = c.logo ? '<img src="' + esc(c.logo) + '" alt="Logo">' : emblemaSVG();
+  document.title = (c.empresa || 'Garagem 3D') + ' — Precificação e Orçamentos';
+}
+
 function rota() {
   var h = location.hash.replace(/^#\/?/, '') || 'dashboard';
   var partes = h.split('/');
@@ -1441,10 +1632,12 @@ function rota() {
 }
 
 window.addEventListener('hashchange', rota);
-load();
-$('#brandName').textContent = DB.config.empresa || 'Plataforma 3D';
-if (!location.hash) location.hash = '#/dashboard';
-rota();
+iniciarDados(function () {
+  pintarMarca();
+  pintarConexao();
+  if (!location.hash) location.hash = '#/dashboard';
+  rota();
+});
 </script>
 </body>
 </html>

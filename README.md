@@ -63,14 +63,15 @@ Desenvolvido por [Seu Nome ou Empresa].
 
 ---
 
----
+## 🖨️ Garagem 3D (G3D) — Precificação e Orçamentos
 
-## 🖨️ Plataforma 3D — Precificação e Orçamentos
+Este repositório também contém o sistema da **Garagem 3D**: calculadora de preços
+para impressão 3D (resina e FDM) e geração de orçamentos para clientes.
 
-Este repositório também contém a **Plataforma 3D**, um sistema web para calcular
-preços de impressão 3D (resina e FDM) e gerar orçamentos para clientes.
+- **Interface:** [`garagem-3d/GaragemG3D.html`](garagem-3d/GaragemG3D.html) — abre no navegador, funciona offline
+- **Backend:** [`garagem-3d/servidor.py`](garagem-3d/servidor.py) — API REST + banco SQLite, em Python puro (sem instalar dependências)
+- **Documentação:** [`garagem-3d/README.md`](garagem-3d/README.md)
 
-- Arquivo único: [`plataforma-3d/Plataforma3D.html`](plataforma-3d/Plataforma3D.html) — basta abrir no navegador
-- Sem instalação, sem servidor e funciona offline
-- Documentação: [`plataforma-3d/README.md`](plataforma-3d/README.md)
-
+```bash
+cd garagem-3d && python servidor.py     # http://localhost:8000
+```

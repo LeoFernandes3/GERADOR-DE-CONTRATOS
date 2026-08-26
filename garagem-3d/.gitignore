@@ -1,0 +1,6 @@
+# Banco de dados da loja (não versionar: contém dados reais de clientes)
+garagem3d.db
+garagem3d.db-wal
+garagem3d.db-shm
+garagem3d.db.antes-da-restauracao
+__pycache__/
