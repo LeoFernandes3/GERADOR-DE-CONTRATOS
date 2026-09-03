@@ -3,41 +3,44 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2250%22%20fill%3D%22%2312100e%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2245%22%20fill%3D%22none%22%20stroke%3D%22%234c463d%22%20stroke-width%3D%227%22%20stroke-dasharray%3D%225.5%204%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2239%22%20fill%3D%22%2312100e%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2245%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%20Black%2CArial%2Csans-serif%22%20font-size%3D%2225%22%20font-weight%3D%22900%22%20fill%3D%22%23f3e7cf%22%3EG%3Ctspan%20fill%3D%22%23e11d2a%22%3E3%3C%2Ftspan%3ED%3C%2Ftext%3E%3Crect%20x%3D%225%22%20y%3D%2252%22%20width%3D%2290%22%20height%3D%2215%22%20rx%3D%222%22%20fill%3D%22%23c31220%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2263%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%228.4%22%20font-weight%3D%22bold%22%20fill%3D%22%23fff%22%3EGARAGEM%203D%3C%2Ftext%3E%3C%2Fsvg%3E">
-<title>Garagem 3D — Precificação e Orçamentos</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%20116%22%3E%3Cpath%20d%3D%22M60%206%20105%2032%20105%2084%2060%20110%2015%2084%2015%2032Z%22%20fill%3D%22%23121212%22%20stroke%3D%22%23121212%22%20stroke-width%3D%227%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M60%2020%2093%2039%2093%2077%2060%2096%2027%2077%2027%2039Z%22%20fill%3D%22%23ff6a00%22%2F%3E%3Cpath%20d%3D%22M60%2030%2084%2044%2084%2052%2074%2052%2074%2046%2060%2038%2046%2046%2046%2052%2036%2052%2036%2044Z%22%20fill%3D%22%23121212%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%2256%22%20width%3D%2240%22%20height%3D%2230%22%20rx%3D%223%22%20fill%3D%22%23f6e9d9%22%20stroke%3D%22%23121212%22%20stroke-width%3D%224%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M44%2065h32M44%2073h32M44%2081h32%22%20stroke%3D%22%23121212%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E">
+<title>Garagem 3D Studio — Sistema da loja</title>
 <style>
 :root{
-  /* Identidade Garagem 3D: preto de oficina, vermelho e creme */
-  --bg:#f6f3ee; --surface:#ffffff; --surface-2:#faf7f2;
-  --text:#17120e; --muted:#6f6357; --border:#e7dfd3;
-  --brand:#c31220; --brand-dark:#a20e1a; --brand-soft:#fdeceb;
-  --ink:#16120f; --ink-2:#241c17; --ink-3:#332821;
-  --creme:#f3e7cf; --creme-2:#cdbfa6; --aco:#8c8378;
-  --green:#0e8a4f; --green-soft:#e6f4ec;
-  --amber:#b96e00; --amber-soft:#fdf1e0;
-  --red:#c31220; --red-soft:#fdeceb;
-  --blue:#1b5fae; --blue-soft:#e8f0fa;
-  --radius:13px; --shadow:0 1px 2px rgba(23,18,14,.05), 0 8px 24px rgba(23,18,14,.07);
+  /* Identidade Garagem 3D Studio: laranja, creme, verde-oficina e preto */
+  --bg:#f7f2ea; --surface:#ffffff; --surface-2:#fbf7f1;
+  --text:#121212; --muted:#6f6559; --border:#e8ded0;
+  --brand:#ff6a00; --brand-dark:#e05c00; --brand-soft:#fff0e4;
+  --ink:#121212; --ink-2:#1e1e1e; --ink-3:#2e3d33;
+  --creme:#f6e9d9; --creme-2:#d9cbb8; --aco:#8d8478;
+  --verde:#2e3d33; --verde-soft:#e8efe9;
+  --green:#2f7a55; --green-soft:#e6f2ea;
+  --amber:#c25200; --amber-soft:#fff0e4;
+  --red:#c42b1c; --red-soft:#fbeae8;
+  --blue:#2e3d33; --blue-soft:#e8efe9;
+  --radius:14px; --shadow:0 1px 2px rgba(18,18,18,.05), 0 8px 24px rgba(18,18,18,.07);
   --font:'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
-  --display:'Arial Black','Arial Bold',Impact,'Segoe UI',sans-serif;
+  --display:ui-rounded,'SF Pro Rounded','Segoe UI Rounded',Nunito,Quicksand,
+            'Trebuchet MS','Segoe UI',system-ui,sans-serif;
 }
 *{box-sizing:border-box}
 html,body{height:100%}
 body{margin:0;font-family:var(--font);background:var(--bg);color:var(--text);font-size:15px;-webkit-font-smoothing:antialiased}
 button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
 a{color:var(--brand);text-decoration:none}
-h1,h2,h3,h4{margin:0;font-weight:700;letter-spacing:-.01em}
+h1,h2,h3,h4{margin:0;font-weight:800;letter-spacing:-.005em}
 
 /* ---------- LAYOUT ---------- */
 .app{display:flex;min-height:100vh}
 .sidebar{width:250px;flex:none;background:var(--ink);border-right:1px solid #000;
   display:flex;flex-direction:column;position:sticky;top:0;height:100vh;
-  background-image:linear-gradient(180deg,#1c1713 0,#16120f 100%)}
+  background-image:linear-gradient(180deg,#1e1e1e 0,#121212 100%)}
 .brand{display:flex;align-items:center;gap:11px;padding:18px 16px 14px;border-bottom:1px solid rgba(243,231,207,.1)}
-.brand .logo{width:44px;height:44px;flex:none;border-radius:50%;overflow:hidden;display:grid;place-items:center;
-  background:#0d0b09;box-shadow:0 0 0 2px var(--brand), 0 2px 8px rgba(0,0,0,.5)}
+.brand .logo{width:46px;height:46px;flex:none;border-radius:13px;overflow:hidden;display:grid;place-items:center;
+  background:#0d0d0d;box-shadow:0 0 0 2px var(--brand), 0 2px 8px rgba(0,0,0,.5)}
 .brand .logo svg,.brand .logo img{width:100%;height:100%;object-fit:cover;display:block}
-.brand b{display:block;font-size:15.5px;line-height:1.15;color:var(--creme);font-family:var(--display);letter-spacing:.02em}
+.brand b{display:block;font-size:14px;line-height:1.2;color:var(--creme);font-family:var(--display);
+  font-weight:800;letter-spacing:-.01em}
 .brand span{display:block;font-size:9.5px;color:var(--aco);text-transform:uppercase;letter-spacing:.09em;
   margin-top:3px;white-space:nowrap}
 .nav{padding:6px 10px;display:flex;flex-direction:column;gap:2px}
@@ -45,7 +48,7 @@ h1,h2,h3,h4{margin:0;font-weight:700;letter-spacing:-.01em}
   font-weight:600;font-size:14.5px;transition:.15s}
 .nav a svg{width:19px;height:19px;flex:none;opacity:.7}
 .nav a:hover{background:rgba(243,231,207,.08);color:var(--creme)}
-.nav a.active{background:var(--brand);color:#fff;box-shadow:0 2px 8px rgba(195,18,32,.35)}
+.nav a.active{background:var(--brand);color:#121212;box-shadow:0 2px 10px rgba(255,106,0,.4)}
 .nav a.active svg{opacity:1}
 .nav-sep{height:1px;background:rgba(243,231,207,.12);margin:10px 12px}
 .side-foot{margin-top:auto;padding:14px 16px;font-size:11.5px;color:#8a8073;line-height:1.55;
@@ -66,7 +69,7 @@ h1,h2,h3,h4{margin:0;font-weight:700;letter-spacing:-.01em}
 /* ---------- COMPONENTES ---------- */
 .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
 .card-h{padding:16px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px}
-.card-h h3{font-size:15.5px}
+.card-h h3{font-size:15.5px;font-family:var(--display);font-weight:800}
 .card-h .sub{font-size:12.5px;color:var(--muted);margin-top:2px}
 .card-h .right{margin-left:auto;display:flex;gap:8px}
 .card-b{padding:18px}
@@ -79,9 +82,9 @@ h1,h2,h3,h4{margin:0;font-weight:700;letter-spacing:-.01em}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 15px;border-radius:10px;
   border:1px solid var(--border);background:var(--surface);font-weight:600;font-size:14px;cursor:pointer;transition:.15s;white-space:nowrap}
-.btn:hover{background:var(--surface-2);border-color:#d8ccbb}
+.btn:hover{background:var(--surface-2);border-color:#dccfbd}
 .btn svg{width:16px;height:16px}
-.btn-primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn-primary{background:var(--brand);border-color:var(--brand);color:#121212;font-weight:700}
 .btn-primary:hover{background:var(--brand-dark);border-color:var(--brand-dark)}
 .btn-ghost{background:transparent;border-color:transparent;color:var(--muted)}
 .btn-ghost:hover{background:var(--surface-2);color:var(--text)}
@@ -95,7 +98,7 @@ label.f > span{display:block;font-size:12.5px;font-weight:600;color:#4a5068;marg
 label.f .hint{font-weight:500;color:var(--muted)}
 .inp,select.inp,textarea.inp{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:10px;
   background:#fff;outline:none;transition:.15s}
-.inp:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(195,18,32,.13)}
+.inp:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(255,106,0,.18)}
 .inp[readonly]{background:var(--surface-2);color:var(--muted)}
 textarea.inp{resize:vertical;min-height:78px}
 .inp-group{display:flex;align-items:stretch}
@@ -119,9 +122,9 @@ textarea.inp{resize:vertical;min-height:78px}
 
 .tag{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;font-size:11.5px;font-weight:700;
   text-transform:uppercase;letter-spacing:.03em;white-space:nowrap}
-.tag-fdm{background:#efe7d8;color:#6d5b41}
-.tag-resina{background:var(--blue-soft);color:var(--blue)}
-.tag-rascunho{background:#efeae2;color:#6f6357}
+.tag-fdm{background:var(--brand-soft);color:var(--amber)}
+.tag-resina{background:var(--verde-soft);color:var(--verde)}
+.tag-rascunho{background:#efeae2;color:#6f6559}
 .tag-enviado{background:var(--blue-soft);color:var(--blue)}
 .tag-aprovado{background:var(--green-soft);color:var(--green)}
 .tag-recusado{background:var(--red-soft);color:var(--red)}
@@ -142,7 +145,7 @@ tbody tr:hover{background:var(--surface-2)}
 .stat .ico{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand)}
 .stat .ico svg{width:17px;height:17px}
 
-.logo-previa{width:64px;height:64px;flex:none;border-radius:50%;overflow:hidden;background:#0d0b09;
+.logo-previa{width:64px;height:64px;flex:none;border-radius:16px;overflow:hidden;background:#0d0d0d;
   box-shadow:0 0 0 2px var(--brand)}
 .logo-previa svg,.logo-previa img{width:100%;height:100%;object-fit:cover;display:block}
 .empty{padding:44px 20px;text-align:center;color:var(--muted)}
@@ -151,7 +154,7 @@ tbody tr:hover{background:var(--surface-2)}
 
 /* Resumo da precificação */
 .summary{position:sticky;top:88px}
-.sum-hero{background:linear-gradient(135deg,#1d1713,#33281f);color:var(--creme);padding:20px;
+.sum-hero{background:linear-gradient(135deg,#121212,#2e3d33);color:var(--creme);padding:20px;
   border-radius:var(--radius) var(--radius) 0 0;border-bottom:4px solid var(--brand);position:relative}
 .sum-hero .lbl{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.11em;color:var(--creme-2)}
 .sum-hero .big{font-size:33px;font-weight:800;letter-spacing:-.025em;margin-top:5px;font-family:var(--display);color:#fff}
@@ -169,16 +172,16 @@ tbody tr:hover{background:var(--surface-2)}
 .legend i{width:9px;height:9px;border-radius:3px;display:inline-block;margin-right:5px}
 
 /* ---------- pedidos, clientes e caixa ---------- */
-.tag-afazer{background:#efeae2;color:#6f6357}
-.tag-imprimindo{background:var(--blue-soft);color:var(--blue)}
-.tag-pronto{background:#fdf3e2;color:var(--amber)}
+.tag-afazer{background:#efeae2;color:#6f6559}
+.tag-imprimindo{background:var(--brand-soft);color:var(--amber)}
+.tag-pronto{background:var(--verde-soft);color:var(--verde)}
 .tag-entregue{background:var(--green-soft);color:var(--green)}
 .tag-cancelado{background:var(--red-soft);color:var(--red)}
 .tag-pago{background:var(--green-soft);color:var(--green)}
-.tag-parcial{background:#fdf3e2;color:var(--amber)}
+.tag-parcial{background:var(--brand-soft);color:var(--amber)}
 .tag-aberto{background:var(--red-soft);color:var(--red)}
 
-.prog{height:6px;border-radius:99px;background:#ece5da;overflow:hidden;min-width:70px}
+.prog{height:6px;border-radius:99px;background:#eee5d8;overflow:hidden;min-width:70px}
 .prog i{display:block;height:100%;background:var(--green);border-radius:99px}
 
 .valor-pos{color:var(--green);font-weight:700}
@@ -189,7 +192,7 @@ tbody tr:hover{background:var(--surface-2)}
 .cx-card .l{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 .cx-card .v{font-size:24px;font-weight:800;margin-top:7px;font-family:var(--display)}
 .cx-card .s{font-size:12.5px;color:var(--muted);margin-top:3px}
-.cx-card.escuro{background:linear-gradient(135deg,#1d1713,#33281f);border-color:#1d1713}
+.cx-card.escuro{background:linear-gradient(135deg,#121212,#2e3d33);border-color:#121212}
 .cx-card.escuro .l{color:var(--creme-2)}
 .cx-card.escuro .v{color:#fff}
 .cx-card.escuro .s{color:var(--creme-2)}
@@ -207,12 +210,12 @@ tbody tr:hover{background:var(--surface-2)}
 .linha-item label span{font-size:11.5px}
 
 .aviso{display:flex;gap:11px;align-items:flex-start;padding:13px 15px;border-radius:11px;
-  background:var(--amber-soft);border:1px solid #f0dcb8;color:#7a4c00;font-size:13.5px;line-height:1.5}
+  background:var(--brand-soft);border:1px solid #ffd2ae;color:#9c4200;font-size:13.5px;line-height:1.5}
 .aviso b{display:block;margin-bottom:2px}
-.aviso.perigo{background:var(--red-soft);border-color:#f2ccc9;color:#8d1a13}
+.aviso.perigo{background:var(--red-soft);border-color:#f2ccc9;color:#932115}
 
 .ficha{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
-.ficha .inicial{width:52px;height:52px;border-radius:50%;background:var(--brand-soft);color:var(--brand-dark);
+.ficha .inicial{width:52px;height:52px;border-radius:16px;background:var(--brand-soft);color:var(--brand-dark);
   display:grid;place-items:center;font-size:20px;font-weight:800;flex:none;font-family:var(--display)}
 @media (max-width:1000px){
   .cx-hero{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -224,7 +227,7 @@ tbody tr:hover{background:var(--surface-2)}
 }
 
 /* Modal */
-.overlay{position:fixed;inset:0;background:rgba(17,20,39,.45);backdrop-filter:blur(2px);z-index:100;
+.overlay{position:fixed;inset:0;background:rgba(18,18,18,.5);backdrop-filter:blur(2px);z-index:100;
   display:flex;align-items:flex-start;justify-content:center;padding:40px 16px;overflow-y:auto}
 .modal{background:var(--surface);border-radius:16px;width:100%;max-width:520px;box-shadow:0 24px 60px rgba(16,24,40,.24);
   animation:pop .16s ease-out}
@@ -237,17 +240,17 @@ tbody tr:hover{background:var(--surface-2)}
 
 /* Toast */
 .toasts{position:fixed;bottom:22px;right:22px;z-index:200;display:flex;flex-direction:column;gap:9px}
-.toast{background:#111427;color:#fff;padding:12px 17px;border-radius:11px;font-size:14px;font-weight:500;
+.toast{background:#121212;color:#fff;padding:12px 17px;border-radius:11px;font-size:14px;font-weight:500;
   box-shadow:0 10px 30px rgba(16,24,40,.28);animation:pop .16s;max-width:340px}
-.toast.ok{background:#0f7a44}
-.toast.err{background:#b42318}
+.toast.ok{background:#2f7a55}
+.toast.err{background:#c42b1c}
 
 /* Documento do orçamento */
 .doc{background:#fff;border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);
   padding:38px 40px;max-width:850px}
 .doc-head{display:flex;gap:20px;align-items:flex-start;border-bottom:4px solid var(--brand);padding-bottom:18px}
 .doc-head .marca{display:flex;gap:14px;align-items:center}
-.doc-head .marca .emblema{width:66px;height:66px;flex:none;border-radius:50%;overflow:hidden;background:#0d0b09}
+.doc-head .marca .emblema{width:74px;height:66px;flex:none}
 .doc-head .marca .emblema svg,.doc-head .marca .emblema img{width:100%;height:100%;object-fit:cover;display:block}
 .doc-head .co b{font-size:20px;display:block;font-family:var(--display);letter-spacing:.01em}
 .doc-head .co p{margin:3px 0 0;font-size:13px;color:var(--muted);line-height:1.55}
@@ -303,7 +306,7 @@ tbody tr:hover{background:var(--surface-2)}
   <aside class="sidebar">
     <div class="brand">
       <div class="logo" id="logoMarca"></div>
-      <div class="txt"><b id="brandName">Garagem 3D</b><span>Preços &amp; Orçamentos</span></div>
+      <div class="txt"><b id="brandName">Garagem 3D Studio</b><span>Ideias ganham forma</span></div>
     </div>
     <nav class="nav" id="nav">
       <a href="#/dashboard" data-r="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg><span>Dashboard</span></a>
@@ -381,15 +384,33 @@ function esc(s) {
     .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 /* Emblema G3D desenhado em SVG (substituído pela logo real se enviada em Configurações) */
+/* Um brilho de quatro pontas, como os da marca. */
+function brilho(cx, cy, r, cor) {
+  var d = r * 0.28;
+  return '<path fill="' + cor + '" d="M' + cx + ' ' + (cy - r) +
+    'C' + cx + ' ' + (cy - d) + ' ' + (cx + d) + ' ' + cy + ' ' + (cx + r) + ' ' + cy +
+    'C' + (cx + d) + ' ' + cy + ' ' + cx + ' ' + (cy + d) + ' ' + cx + ' ' + (cy + r) +
+    'C' + cx + ' ' + (cy + d) + ' ' + (cx - d) + ' ' + cy + ' ' + (cx - r) + ' ' + cy +
+    'C' + (cx - d) + ' ' + cy + ' ' + cx + ' ' + (cy - d) + ' ' + cx + ' ' + (cy - r) + 'Z"/>';
+}
+
+/* Símbolo da marca: o galpão dentro do hexágono, com os dois brilhos. */
 function emblemaSVG() {
-  return '<svg viewBox="0 0 100 100" role="img" aria-label="Garagem 3D">' +
-    '<circle cx="50" cy="50" r="50" fill="#12100e"/>' +
-    '<circle cx="50" cy="50" r="45" fill="none" stroke="#4c463d" stroke-width="7" stroke-dasharray="5.5 4"/>' +
-    '<circle cx="50" cy="50" r="39" fill="#12100e"/>' +
-    '<text x="50" y="45" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-size="25" font-weight="900" fill="#f3e7cf">' +
-      'G<tspan fill="#e11d2a">3</tspan>D</text>' +
-    '<rect x="5" y="52" width="90" height="15" rx="2" fill="#c31220"/>' +
-    '<text x="50" y="63" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.4" font-weight="bold" fill="#fff">GARAGEM 3D</text>' +
+  var LARANJA = '#ff6a00', CREME = '#f6e9d9', PRETO = '#121212';
+  var hex = 'M60 6 105 32 105 84 60 110 15 84 15 32Z';        // hexágono externo
+  var hexInterno = 'M60 20 93 39 93 77 60 96 27 77 27 39Z';   // recorte interno
+  return '<svg viewBox="0 0 120 116" role="img" aria-label="Garagem 3D Studio">' +
+    '<path d="' + hex + '" fill="' + PRETO + '" stroke="' + PRETO + '" stroke-width="7" stroke-linejoin="round"/>' +
+    '<path d="' + hexInterno + '" fill="' + LARANJA + '"/>' +
+    // telhado do galpão, aberto embaixo
+    '<path d="M60 30 84 44 84 52 74 52 74 46 60 38 46 46 46 52 36 52 36 44Z" fill="' + PRETO + '"/>' +
+    // porta de garagem, com as ripas
+    '<rect x="40" y="56" width="40" height="30" rx="3" fill="' + CREME + '" stroke="' + PRETO + '" stroke-width="4" stroke-linejoin="round"/>' +
+    '<path d="M44 65h32M44 73h32M44 81h32" stroke="' + PRETO + '" stroke-width="3.4" stroke-linecap="round"/>' +
+    // brilho pequeno no topo, dentro do hexágono
+    brilho(60, 27, 6, CREME) +
+    // brilhos laterais da marca
+    brilho(8, 58, 8, LARANJA) + brilho(112, 58, 8, LARANJA) +
     '</svg>';
 }
 function marcaHTML(classe) {
@@ -410,7 +431,7 @@ function seed() {
   var d = hoje();
   return {
     config: {
-      empresa: 'Garagem 3D',
+      empresa: 'Garagem 3D Studio',
       cnpj: '', responsavel: '', logo: '',
       telefone: '(11) 90000-0000', email: 'contato@garagem3d.com.br',
       kwh: 0.95, maoObraHora: 45, margem: 60, imposto: 6, falha: 8,
@@ -1127,17 +1148,17 @@ function viewDashboard(root) {
   }
 
   html += '<div class="grid g4" style="margin-bottom:16px">' +
-    stat('Vendido em pedidos', money(vendido), (DB.pedidos || []).length + ' pedido(s) registrado(s)', iCheck, ['#0f9d58', '#e7f6ee']) +
-    stat('A receber', money(receber), 'de clientes com saldo em aberto', iClock, ['#c77700', '#fdf3e2']) +
-    stat('Caixa do mês', money(entMes - saiMes), money(entMes) + ' entrou · ' + money(saiMes) + ' saiu', iUp, ['#c31220', '#fdeceb']) +
-    stat('Em produção', String(producao), 'pedidos a fazer ou imprimindo', iDoc, ['#4a4038', '#efe9e1']) +
+    stat('Vendido em pedidos', money(vendido), (DB.pedidos || []).length + ' pedido(s) registrado(s)', iCheck, ['#2f7a55', '#e6f2ea']) +
+    stat('A receber', money(receber), 'de clientes com saldo em aberto', iClock, ['#c25200', '#fff0e4']) +
+    stat('Caixa do mês', money(entMes - saiMes), money(entMes) + ' entrou · ' + money(saiMes) + ' saiu', iUp, ['#ff6a00', '#fff0e4']) +
+    stat('Em produção', String(producao), 'pedidos a fazer ou imprimindo', iDoc, ['#2e3d33', '#e8efe9']) +
     '</div>';
 
   html += '<div class="grid g4" style="margin-bottom:16px">' +
-    stat('Orçamentos aprovados', money(aprov), cont.aprovado + ' de ' + orcs.length + ' orçamento(s)', iCheck, ['#1b5fae', '#e8f0fa']) +
-    stat('Orçamentos em aberto', money(aberto), (cont.enviado + cont.rascunho) + ' aguardando resposta', iClock, ['#c77700', '#fdf3e2']) +
-    stat('Lucro dos pedidos', money(lucroPed), 'preço menos custo de produção', iUp, ['#0f9d58', '#e7f6ee']) +
-    stat('Clientes', String((DB.clientes || []).length), 'na sua carteira', iDoc, ['#4a4038', '#efe9e1']) +
+    stat('Orçamentos aprovados', money(aprov), cont.aprovado + ' de ' + orcs.length + ' orçamento(s)', iCheck, ['#2e3d33', '#e8efe9']) +
+    stat('Orçamentos em aberto', money(aberto), (cont.enviado + cont.rascunho) + ' aguardando resposta', iClock, ['#c25200', '#fff0e4']) +
+    stat('Lucro dos pedidos', money(lucroPed), 'preço menos custo de produção', iUp, ['#2f7a55', '#e6f2ea']) +
+    stat('Clientes', String((DB.clientes || []).length), 'na sua carteira', iDoc, ['#121212', '#efeae2']) +
     '</div>';
 
   html += '<div class="split dash">';
@@ -1180,7 +1201,7 @@ function viewDashboard(root) {
 
   // painel lateral
   var totalOrc = orcs.length || 1;
-  var cores = { rascunho: '#98a0b5', enviado: '#1d6fd0', aprovado: '#0f9d58', recusado: '#d92d20' };
+  var cores = { rascunho: '#a89880', enviado: '#ff6a00', aprovado: '#2f7a55', recusado: '#c42b1c' };
   var barra = '', leg = '';
   Object.keys(STATUS).forEach(function (s) {
     if (cont[s]) barra += '<i style="width:' + (cont[s] / totalOrc * 100) + '%;background:' + cores[s] + '"></i>';
@@ -1361,12 +1382,12 @@ function viewPrecificacao(root) {
   function desenharResumo(r, d) {
     var c = r.custos;
     var partes = [
-      ['Material', c.material, '#6366f1'],
-      ['Energia', c.energia, '#0ea5e9'],
-      ['Impressora', c.maquina, '#f59e0b'],
-      ['Mão de obra', c.maoObra, '#10b981'],
-      ['Extras', c.extra, '#a855f7'],
-      ['Perdas', c.perdas, '#94a3b8']
+      ['Material', c.material, '#ff6a00'],
+      ['Energia', c.energia, '#f2a65a'],
+      ['Impressora', c.maquina, '#2e3d33'],
+      ['Mão de obra', c.maoObra, '#2f7a55'],
+      ['Extras', c.extra, '#8c6a4a'],
+      ['Perdas', c.perdas, '#a89880']
     ];
     var barra = '', leg = '';
     partes.forEach(function (x) {
@@ -2976,9 +2997,9 @@ function formFixa(f, root) {
    ========================================================= */
 function pintarMarca() {
   var c = DB.config || {};
-  $('#brandName').textContent = c.empresa || 'Garagem 3D';
+  $('#brandName').textContent = c.empresa || 'Garagem 3D Studio';
   $('#logoMarca').innerHTML = c.logo ? '<img src="' + esc(c.logo) + '" alt="Logo">' : emblemaSVG();
-  document.title = (c.empresa || 'Garagem 3D') + ' — Precificação e Orçamentos';
+  document.title = (c.empresa || 'Garagem 3D Studio') + ' — Sistema da loja';
 }
 
 function rota() {

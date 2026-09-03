@@ -230,7 +230,7 @@ def texto(v):
 # CONFIGURAÇÃO E DADOS DE EXEMPLO
 # =====================================================================
 CONFIG_PADRAO = {
-    'empresa': 'Garagem 3D',
+    'empresa': 'Garagem 3D Studio',
     'cnpj': '', 'responsavel': '', 'logo': '',
     'telefone': '(11) 90000-0000',
     'email': 'contato@garagem3d.com.br',
