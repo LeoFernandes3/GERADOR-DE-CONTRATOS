@@ -1049,7 +1049,10 @@ function modal(opts) {
     e.preventDefault();
     var dados = {};
     $$('[name]', form).forEach(function (el) {
-      dados[el.name] = el.type === 'checkbox' ? el.checked : el.value;
+      // Botões de escolha (rádio) dividem o mesmo nome: vale o que está marcado.
+      if (el.type === 'radio') { if (el.checked) dados[el.name] = el.value; }
+      else if (el.type === 'checkbox') dados[el.name] = el.checked;
+      else dados[el.name] = el.value;
     });
     if (opts.onOk(dados) !== false) fechar();
   };
