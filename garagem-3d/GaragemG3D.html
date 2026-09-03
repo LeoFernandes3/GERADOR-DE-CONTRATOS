@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2250%22%20fill%3D%22%2312100e%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2245%22%20fill%3D%22none%22%20stroke%3D%22%234c463d%22%20stroke-width%3D%227%22%20stroke-dasharray%3D%225.5%204%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2239%22%20fill%3D%22%2312100e%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2245%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%20Black%2CArial%2Csans-serif%22%20font-size%3D%2225%22%20font-weight%3D%22900%22%20fill%3D%22%23f3e7cf%22%3EG%3Ctspan%20fill%3D%22%23e11d2a%22%3E3%3C%2Ftspan%3ED%3C%2Ftext%3E%3Crect%20x%3D%225%22%20y%3D%2252%22%20width%3D%2290%22%20height%3D%2215%22%20rx%3D%222%22%20fill%3D%22%23c31220%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2263%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%228.4%22%20font-weight%3D%22bold%22%20fill%3D%22%23fff%22%3EGARAGEM%203D%3C%2Ftext%3E%3C%2Fsvg%3E">
 <title>Garagem 3D — Precificação e Orçamentos</title>
 <style>
 :root{
@@ -579,9 +580,9 @@ function iniciarDados(pronto) {
   req('GET', '/dados').then(function (d) {
     MODO = 'servidor'; DB = d; normalizar(); pronto();
   }).catch(function () {
-    MODO = 'local'; carregarLocal();
-    toast('Servidor não encontrado — usando os dados deste navegador.', 'err');
-    pronto();
+    // Sem servidor a página funciona sozinha (é assim quando ela fica
+    // hospedada como site). Não é erro: a barra lateral avisa o modo.
+    MODO = 'local'; carregarLocal(); pronto();
   });
 }
 

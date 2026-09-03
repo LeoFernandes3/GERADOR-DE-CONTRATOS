@@ -26,7 +26,19 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 PASTA = os.path.dirname(os.path.abspath(__file__))
 BANCO = os.path.join(PASTA, 'garagem3d.db')
-INTERFACE = os.path.join(PASTA, 'GaragemG3D.html')
+def achar_interface():
+    """A interface pode estar ao lado do servidor ou uma pasta acima
+    (é o caso quando o site também é publicado na web, com ela na raiz)."""
+    for caminho in (os.path.join(PASTA, 'GaragemG3D.html'),
+                    os.path.join(PASTA, 'index.html'),
+                    os.path.join(os.path.dirname(PASTA), 'index.html'),
+                    os.path.join(os.path.dirname(PASTA), 'GaragemG3D.html')):
+        if os.path.exists(caminho):
+            return caminho
+    return os.path.join(PASTA, 'GaragemG3D.html')
+
+
+INTERFACE = achar_interface()
 PORTA = int(os.environ.get('PORTA', '8000'))
 VERSAO = '1.0'
 LIMITE_CORPO = 8 * 1024 * 1024          # 8 MB (a logo vai embutida na configuração)
@@ -1365,9 +1377,11 @@ class Manipulador(BaseHTTPRequestHandler):
     # ---------- interface web ----------
     def arquivo(self, caminho):
         if caminho in ('/', '/index.html'):
-            if not os.path.exists(INTERFACE):
-                raise ErroHTTP(404, 'Arquivo GaragemG3D.html não encontrado na pasta do servidor.')
-            with open(INTERFACE, 'rb') as f:
+            arquivo = INTERFACE if os.path.exists(INTERFACE) else achar_interface()
+            if not os.path.exists(arquivo):
+                raise ErroHTTP(404, 'Interface não encontrada. Deixe o GaragemG3D.html '
+                                    '(ou index.html) na pasta do servidor.')
+            with open(arquivo, 'rb') as f:
                 return self.responder(200, f.read(), 'text/html; charset=utf-8')
         if caminho == '/favicon.ico':
             return self.responder(204)
