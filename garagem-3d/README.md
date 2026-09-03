@@ -1,7 +1,10 @@
-# Garagem 3D (G3D) — Precificação e Orçamentos
+# Garagem 3D (G3D) — Gestão da loja
 
-Sistema da **Garagem 3D** para calcular o preço de impressões 3D (resina e FDM)
-e gerar orçamentos prontos para enviar ao cliente.
+Sistema da **Garagem 3D** para tocar o negócio de ponta a ponta: calcular o preço das
+impressões (resina e FDM), enviar orçamentos, registrar os pedidos, controlar o estoque
+de material, acompanhar os clientes e cuidar do fluxo de caixa.
+
+O caminho é sempre o mesmo: **precifica → orça → vira pedido → recebe → entra no caixa**.
 
 Funciona de **dois jeitos**, e você escolhe:
 
@@ -49,8 +52,8 @@ Todos enxergam os mesmos orçamentos, em tempo real a cada recarga.
 
 ## O que o sistema faz
 
-**Dashboard** — vendas aprovadas, valores em aberto, lucro estimado, ticket médio,
-situação dos orçamentos e os últimos pedidos.
+**Dashboard** — quanto vendeu, quanto falta receber, caixa do mês, pedidos em produção,
+clientes, orçamentos e um aviso quando algum material está acabando.
 
 **Nova Precificação** — escolhe Resina ou FDM e preenche:
 
@@ -76,6 +79,47 @@ valor unitário e total, desconto, prazo, observações e status
 
 **Exportação** — imprimir (só o documento, sem menus), salvar em PDF, baixar o
 orçamento como arquivo e compartilhar por WhatsApp, e-mail ou texto copiado.
+
+**Pedidos** — o registro do que foi realmente vendido, separado do orçamento (que é só
+a proposta). Cada pedido guarda o cliente, as peças, quantidade, valor unitário e total,
+**qual material foi usado e quanto se gastou dele**, prazo de entrega, desconto e
+observações. A situação acompanha a produção:
+
+| Situação | O que acontece |
+|---|---|
+| A fazer | ainda não desconta material |
+| Imprimindo | **dá baixa no estoque** do material de cada peça |
+| Pronto · Entregue | segue descontado |
+| Cancelado | **devolve tudo ao estoque** |
+
+Editar as quantidades recalcula a baixa — nunca desconta duas vezes. Cada pedido mostra
+o total, quanto já foi pago, quanto falta e o lucro (preço menos custo de produção).
+
+**Recebimentos** — o cliente pode pagar em partes (sinal e saldo). Cada valor recebido é
+registrado com data e forma de pagamento, entra no caixa automaticamente e abate o que
+falta. Os botões *Metade* e *Tudo* preenchem o valor sozinhos.
+
+**Clientes** — cadastro com telefone, e-mail, CPF/CNPJ, endereço e observações. A ficha de
+cada cliente mostra o histórico completo: todos os pedidos, todos os orçamentos, quanto já
+comprou, quanto já pagou, quanto ainda deve e a data da última compra — com botão para
+chamar no WhatsApp. O nome digitado num orçamento vira ficha de cliente automaticamente.
+
+**Caixa** — entradas e saídas mês a mês, com saldo do mês, saldo acumulado, total a receber
+e um gráfico de para onde foi o dinheiro, por categoria (material, energia, manutenção,
+aluguel, marketing, impostos…). Navegue entre os meses com as setas.
+
+- **Lançamento avulso:** qualquer entrada ou saída, na hora que acontecer.
+- **Contas fixas:** aluguel, internet, assinaturas. Você cadastra uma vez com o valor e o
+  dia do vencimento, e o sistema lança sozinho todo mês — sem repetir, mesmo que você abra
+  o sistema várias vezes por dia. Os meses atrasados entram de uma vez.
+- **Compra de material:** registra num passo só — o valor **sai do caixa** e a quantidade
+  **entra no estoque**. Opcionalmente já atualiza o preço do material para as próximas
+  precificações.
+
+**Estoque** — cada filamento e resina tem saldo em kg ou litro, calculado a partir das
+compras, das baixas de produção e dos ajustes manuais. Defina um mínimo por material e o
+sistema avisa no painel e no caixa quando estiver na hora de repor. O botão *Ajustar*
+serve para bater o saldo com a contagem real da prateleira.
 
 **Materiais e Impressoras** — cadastre uma vez e o sistema reaproveita em todos os
 cálculos. Não sabe o custo por hora da máquina? Informe o valor dela e a vida útil
@@ -125,6 +169,16 @@ Base: `http://localhost:8000/api`. Tudo em JSON.
 | `GET · POST /impressoras` · `GET · PUT · DELETE /impressoras/{id}` | máquinas |
 | `GET · POST /orcamentos` · `GET · PUT · DELETE /orcamentos/{id}` | orçamentos com seus itens |
 | `POST /orcamentos/{id}/duplicar` | cópia como novo rascunho |
+| `GET · POST /clientes` · `GET · PUT · DELETE /clientes/{id}` | cadastro de clientes |
+| `GET /clientes/{id}/historico` | pedidos, orçamentos e saldo devedor do cliente |
+| `GET · POST /pedidos` · `GET · PUT · DELETE /pedidos/{id}` | pedidos com itens, material gasto e pagamentos |
+| `POST /pedidos/{id}/pagamentos` | registra um recebimento e lança no caixa |
+| `GET · POST /lancamentos` · `PUT · DELETE /lancamentos/{id}` | entradas e saídas do caixa |
+| `GET · POST /despesasfixas` · `PUT · DELETE /despesasfixas/{id}` | contas fixas mensais |
+| `GET /caixa?mes=AAAA-MM` | saldo, categorias e lançamentos do mês |
+| `GET /estoque` · `GET /movimentos` | saldo por material e histórico de movimentação |
+| `POST /estoque/ajuste` | corrige o saldo pela contagem real |
+| `POST /compras` | compra de material: sai do caixa e entra no estoque |
 | `POST /calcular` | motor de precificação |
 | `GET /backup` · `POST /restaurar` | exportar e importar tudo |
 | `POST /recomecar` | apaga tudo e recarrega os dados de exemplo |
