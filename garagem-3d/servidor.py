@@ -416,6 +416,8 @@ COLUNAS_NOVAS = [
     ('orcamentos', 'cliente_id', 'TEXT'),
     ('lancamentos', 'fixa_id', 'TEXT'),
     ('lancamentos', 'competencia', 'TEXT'),
+    ('pedido_itens', 'impressora_id', 'TEXT'),
+    ('pedidos', 'orcamento_id', 'TEXT'),
 ]
 
 
@@ -797,9 +799,11 @@ def pedido_json(con, linha):
         consumo_total = numero(i['consumo']) * numero(i['qtd'])
         if i['material_id'] and consumo_total > 0:
             gasto[i['material_id']] = round(gasto.get(i['material_id'], 0) + consumo_total, 2)
+        chaves_item = i.keys()
         itens.append({'id': i['id'], 'nome': i['nome'], 'tipo': i['tipo'], 'qtd': i['qtd'],
                       'unitario': i['unitario'], 'custoUnit': i['custo_unit'],
-                      'materialId': i['material_id'], 'consumo': i['consumo'], 'horas': i['horas']})
+                      'materialId': i['material_id'], 'consumo': i['consumo'], 'horas': i['horas'],
+                      'impressoraId': i['impressora_id'] if 'impressora_id' in chaves_item else None})
     pagamentos = [{'id': l['id'], 'data': l['data'], 'valor': l['valor'],
                    'forma': l['forma'], 'descricao': l['descricao']}
                   for l in con.execute("""SELECT * FROM lancamentos
@@ -821,6 +825,7 @@ def pedido_json(con, linha):
     return {'id': linha['id'], 'numero': linha['numero'], 'clienteId': linha['cliente_id'],
             'cliente': cliente['nome'] if cliente else '',
             'contato': (cliente['telefone'] or cliente['email']) if cliente else '',
+            'orcamentoId': linha['orcamento_id'] if 'orcamento_id' in linha.keys() else None,
             'data': linha['data'], 'entrega': linha['entrega'], 'status': linha['status'],
             'desconto': desconto, 'obs': linha['obs'], 'itens': itens, 'pagamentos': pagamentos,
             'materialGasto': material_gasto,
@@ -851,14 +856,19 @@ def gravar_itens_pedido(con, pedido_id, itens):
         material_id = texto(it.get('materialId')) or None
         if material_id and not con.execute('SELECT 1 FROM materiais WHERE id=?', (material_id,)).fetchone():
             material_id = None
+        impressora_id = texto(it.get('impressoraId')) or None
+        if impressora_id and not con.execute('SELECT 1 FROM impressoras WHERE id=?',
+                                             (impressora_id,)).fetchone():
+            impressora_id = None
         con.execute("""INSERT INTO pedido_itens
-                       (id,pedido_id,ordem,nome,tipo,qtd,unitario,custo_unit,material_id,consumo,horas)
-                       VALUES (?,?,?,?,?,?,?,?,?,?,?)""",
+                       (id,pedido_id,ordem,nome,tipo,qtd,unitario,custo_unit,material_id,consumo,horas,
+                        impressora_id)
+                       VALUES (?,?,?,?,?,?,?,?,?,?,?,?)""",
                     (texto(it.get('id')) or novo_id(), pedido_id, ordem,
                      texto(it.get('nome')), tipo_valido(it.get('tipo')),
                      max(1.0, numero(it.get('qtd'), 1)), numero(it.get('unitario')),
                      numero(it.get('custoUnit')), material_id,
-                     numero(it.get('consumo')), numero(it.get('horas'))))
+                     numero(it.get('consumo')), numero(it.get('horas')), impressora_id))
 
 
 def cliente_do_pedido(con, d):
@@ -874,12 +884,16 @@ def criar_pedido(con, d):
     num = int(numero(d.get('numero'))) or proximo_pedido(con)
     if con.execute('SELECT 1 FROM pedidos WHERE numero=?', (num,)).fetchone():
         num = proximo_pedido(con)
+    orc = texto(d.get('orcamentoId')) or None
+    if orc and not con.execute('SELECT 1 FROM orcamentos WHERE id=?', (orc,)).fetchone():
+        orc = None
     con.execute("""INSERT INTO pedidos
-                   (id,numero,cliente_id,data,entrega,status,desconto,obs,criado_em,atualizado_em)
-                   VALUES (?,?,?,?,?,?,?,?,?,?)""",
+                   (id,numero,cliente_id,data,entrega,status,desconto,obs,criado_em,atualizado_em,
+                    orcamento_id)
+                   VALUES (?,?,?,?,?,?,?,?,?,?,?)""",
                 (ident, num, cliente_do_pedido(con, d), texto(d.get('data')) or hoje(),
                  texto(d.get('entrega')), status_pedido_valido(d.get('status')),
-                 numero(d.get('desconto')), texto(d.get('obs')), agora(), agora()))
+                 numero(d.get('desconto')), texto(d.get('obs')), agora(), agora(), orc))
     gravar_itens_pedido(con, ident, d.get('itens'))
     con.commit()
     sincronizar_estoque_pedido(con, ident)

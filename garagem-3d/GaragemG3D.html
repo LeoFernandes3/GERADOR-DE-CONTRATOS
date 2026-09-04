@@ -204,11 +204,6 @@ tbody tr:hover{background:var(--surface-2)}
 .barra .trilho i{display:block;height:100%;background:var(--brand);border-radius:5px}
 .barra .val{width:100px;text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
 
-.linha-item{display:grid;gap:9px;align-items:end;grid-template-columns:2fr 1fr 1fr 1.4fr 1fr auto;
-  padding:12px;border:1px solid var(--border);border-radius:11px;margin-bottom:9px;background:var(--surface-2)}
-.linha-item label{margin:0}
-.linha-item label span{font-size:11.5px}
-
 .aviso{display:flex;gap:11px;align-items:flex-start;padding:13px 15px;border-radius:11px;
   background:var(--brand-soft);border:1px solid #ffd2ae;color:#9c4200;font-size:13.5px;line-height:1.5}
 .aviso b{display:block;margin-bottom:2px}
@@ -219,11 +214,30 @@ tbody tr:hover{background:var(--surface-2)}
   display:grid;place-items:center;font-size:20px;font-weight:800;flex:none;font-family:var(--display)}
 @media (max-width:1000px){
   .cx-hero{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .linha-item{grid-template-columns:1fr 1fr}
 }
 @media (max-width:760px){
   .cx-hero{grid-template-columns:1fr}
-  .linha-item{grid-template-columns:1fr}
+}
+
+/* peça do pedido: uma faixa de venda e uma de produção */
+.item-ped{border:1px solid var(--border);border-radius:12px;margin-bottom:11px;background:var(--surface-2);overflow:hidden}
+.item-linha{display:grid;gap:10px;align-items:end;padding:12px}
+.item-linha.venda{grid-template-columns:2.2fr .7fr 1fr 1fr auto}
+.item-linha.producao{grid-template-columns:1.4fr .9fr 1.4fr .9fr 1fr 1fr;
+  border-top:1px dashed var(--border);background:rgba(255,106,0,.04)}
+.item-linha label{margin:0}
+.item-linha label span{font-size:11.5px}
+.item-ped .f.total-item,.item-ped .f.lucro-item{margin:0}
+.item-ped .f.total-item span,.item-ped .f.lucro-item span{display:block;font-size:11.5px;font-weight:600;color:#4a5068;margin-bottom:5px}
+.item-ped .f.total-item b{display:block;padding:10px 0;font-size:15px}
+.item-ped .f.lucro-item b{display:block;padding:10px 0;font-size:14.5px;font-variant-numeric:tabular-nums}
+.item-ped .hint[data-origem]{color:var(--brand);font-weight:700}
+@media (max-width:1100px){
+  .item-linha.venda{grid-template-columns:1fr 1fr}
+  .item-linha.producao{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  .item-linha.venda,.item-linha.producao{grid-template-columns:1fr}
 }
 
 /* Modal */
@@ -895,6 +909,25 @@ function tagPagamento(t) {
   return '<span class="tag tag-' + t.situacao + '">' + nomes[t.situacao] + '</span>';
 }
 function tagPedido(s) { return '<span class="tag tag-' + s + '">' + (STATUS_PEDIDO[s] || s) + '</span>'; }
+
+/* Custo real de uma peça do pedido, com os mesmos números da precificação:
+   material gasto + hora de máquina + energia, mais a taxa de perdas.
+   Devolve null quando faltam dados para calcular. */
+function custoDaPeca(item) {
+  var m = byId(DB.materiais, item.materialId);
+  var imp = byId(DB.impressoras, item.impressoraId);
+  var consumo = num(item.consumo), horas = num(item.horas);
+  if (!m && !imp) return null;
+  if (consumo <= 0 && horas <= 0) return null;
+
+  var c = DB.config || {};
+  var material = m ? (consumo / 1000) * num(m.preco) : 0;
+  var maquina = imp ? horas * num(imp.custoHora) : 0;
+  var energia = imp ? (num(imp.potencia) / 1000) * horas * num(c.kwh) : 0;
+  var perdas = Math.min(Math.max(num(c.falha), 0), 90) / 100;
+  return (material + maquina + energia) * (1 + perdas);
+}
+
 
 function nomeCliente(id) {
   var c = byId(DB.clientes, id);
@@ -1684,12 +1717,16 @@ function viewOrcamento(root, id) {
   var opS = '';
   Object.keys(STATUS).forEach(function (s) { opS += '<option value="' + s + '"' + (o.status === s ? ' selected' : '') + '>' + STATUS[s] + '</option>'; });
 
+  var pedidoFeito = (DB.pedidos || []).filter(function (x) { return x.orcamentoId === o.id; })[0];
   header('Orçamento #' + o.numero, (o.cliente || 'Sem nome') + ' · ' + dataBR(o.data),
     '<select class="inp btn" id="selStatus" style="width:auto;padding:9px 12px">' + opS + '</select>' +
     '<button class="btn" id="btnEditar">' + (modoEdicao ? 'Ver documento' : 'Editar') + '</button>' +
     '<button class="btn" id="btnImprimir">Imprimir</button>' +
     '<button class="btn" id="btnPdf">Exportar PDF</button>' +
-    '<button class="btn btn-primary" id="btnShare">Compartilhar</button>');
+    (pedidoFeito
+      ? '<a class="btn" href="#/pedido/' + pedidoFeito.id + '">Ver pedido #' + pedidoFeito.numero + '</a>'
+      : '<button class="btn ' + (o.status === 'aprovado' ? 'btn-primary' : '') + '" id="btnVirarPedido">Gerar pedido</button>') +
+    '<button class="btn' + (pedidoFeito || o.status !== 'aprovado' ? ' btn-primary' : '') + '" id="btnShare">Compartilhar</button>');
 
   if (!modoEdicao) {
     root.innerHTML = '<div class="no-print" style="margin-bottom:14px"><a class="btn btn-ghost" href="#/orcamentos">← Voltar para a lista</a></div>' + docHTML(o);
@@ -1805,6 +1842,7 @@ function viewOrcamento(root, id) {
     toast('Na janela de impressão, escolha "Salvar como PDF"');
     setTimeout(function () { window.print(); }, 700);
   };
+  if ($('#btnVirarPedido')) $('#btnVirarPedido').onclick = function () { converterOrcamento(o, root); };
   $('#btnShare').onclick = function () { compartilhar(o); };
 }
 
@@ -2255,7 +2293,11 @@ function viewPedido(root, id) {
       opCli += '<option value="' + c.id + '"' + (c.id === p.clienteId ? ' selected' : '') + '>' + esc(c.nome) + '</option>';
     });
 
-  var h = '<div style="margin-bottom:14px"><a class="btn btn-ghost" href="#/pedidos">← Voltar para os pedidos</a></div>';
+  var orcOrigem = p.orcamentoId ? byId(DB.orcamentos, p.orcamentoId) : null;
+  var h = '<div style="margin-bottom:14px;display:flex;gap:9px;flex-wrap:wrap">' +
+    '<a class="btn btn-ghost" href="#/pedidos">← Voltar para os pedidos</a>' +
+    (orcOrigem ? '<a class="btn btn-sm" href="#/orcamento/' + orcOrigem.id + '">Veio do orçamento #' + orcOrigem.numero + '</a>' : '') +
+    '</div>';
 
   if (STATUS_CONSOME.indexOf(p.status) < 0 && p.status !== 'cancelado' && t.material.length) {
     h += '<div class="aviso" style="margin-bottom:16px"><div><b>O material ainda não foi descontado do estoque.</b>' +
@@ -2295,14 +2337,26 @@ function viewPedido(root, id) {
   h += '<div class="card"><div class="card-h"><div><h3>Peças do pedido</h3>' +
     '<div class="sub">Informe o material e quanto cada peça gasta — é isso que baixa o estoque</div></div>' +
     '<div class="right"><button type="button" class="btn btn-sm" id="btnItemPed">+ Adicionar peça</button></div></div>' +
-    '<div class="card-b" id="itensPed">';
+    '<div class="card-b">' +
+    '<div class="aviso" id="avisoCusto" style="margin-bottom:12px;display:none"><div>' +
+    '<b>Alguma peça está sem custo</b>Sem ele o lucro deste pedido fica igual ao valor da venda. ' +
+    'Escolha o material e a impressora que o custo é calculado sozinho — ou digite direto no campo.' +
+    '</div></div>' +
+    '<div id="itensPed">';
   h += montarItens(p);
-  h += '</div>' +
-    '<div class="card-b" style="border-top:1px solid var(--border);display:flex;align-items:center;flex-wrap:wrap;gap:12px">' +
+  h += '</div></div>' +
+    '<div class="card-b" style="border-top:1px solid var(--border);display:flex;align-items:center;flex-wrap:wrap;gap:18px">' +
       '<div style="color:var(--muted);font-size:13.5px">Material total: <b id="matTotal" style="color:var(--text)">' +
         (t.material.length ? t.material.map(function (m) { return dec(m.quantidade, 0) + ' ' + m.unidade + ' de ' + esc(m.nome); }).join(' · ') : '—') +
       '</b></div>' +
-      '<div style="margin-left:auto;font-size:21px;font-weight:800" id="pedTotal">' + money(t.total) + '</div>' +
+      '<div style="margin-left:auto;display:flex;gap:22px;align-items:flex-end">' +
+        '<div><div style="font-size:11.5px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em">Custo</div>' +
+          '<div style="font-size:16px;font-weight:700" id="pedCusto">' + money(t.custo) + '</div></div>' +
+        '<div><div style="font-size:11.5px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em">Lucro</div>' +
+          '<div style="font-size:16px;font-weight:700" id="pedLucro" class="' + (t.lucro >= 0 ? 'valor-pos' : 'valor-neg') + '">' + money(t.lucro) + '</div></div>' +
+        '<div><div style="font-size:11.5px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em">Total</div>' +
+          '<div style="font-size:21px;font-weight:800" id="pedTotal">' + money(t.total) + '</div></div>' +
+      '</div>' +
     '</div></div>';
 
   h += '<div style="display:flex;gap:9px;flex-wrap:wrap"><button type="submit" class="btn btn-primary">Salvar pedido</button>' +
@@ -2341,36 +2395,125 @@ function montarItens(p) {
     DB.materiais.forEach(function (m) {
       opM += '<option value="' + m.id + '"' + (m.id === it.materialId ? ' selected' : '') + '>' + esc(m.nome) + '</option>';
     });
+    var opI = '<option value="">— sem impressora —</option>';
+    DB.impressoras.forEach(function (i) {
+      opI += '<option value="' + i.id + '"' + (i.id === it.impressoraId ? ' selected' : '') + '>' + esc(i.nome) + '</option>';
+    });
     var mat = byId(DB.materiais, it.materialId);
     var un = mat && mat.tipo === 'resina' ? 'ml' : 'g';
-    h += '<div class="linha-item" data-i="' + idx + '">' +
-      '<label class="f"><span>Peça</span><input class="inp" data-f="nome" value="' + esc(it.nome || '') + '" placeholder="Nome da peça"></label>' +
-      '<label class="f"><span>Qtd.</span><input class="inp num" data-f="qtd" type="number" min="1" step="1" value="' + dec(num(it.qtd), 0) + '"></label>' +
-      '<label class="f"><span>Valor unit.</span><div class="inp-group"><span class="pre">R$</span>' +
-        '<input class="inp" data-f="unitario" inputmode="decimal" value="' + dec(num(it.unitario)) + '"></div></label>' +
-      '<label class="f"><span>Material</span><select class="inp" data-f="materialId">' + opM + '</select></label>' +
-      '<label class="f"><span>Gasto por peça</span><div class="inp-group">' +
-        '<input class="inp mid" style="border-radius:10px 0 0 10px" data-f="consumo" inputmode="decimal" value="' + dec(num(it.consumo), 0) + '">' +
-        '<span class="suf" data-un>' + un + '</span></div></label>' +
-      '<button type="button" class="btn btn-sm btn-danger" data-rmi="' + idx + '" title="Remover">✕</button>' +
-      '<input type="hidden" data-f="custoUnit" value="' + dec(num(it.custoUnit)) + '">' +
-      '<input type="hidden" data-f="horas" value="' + dec(num(it.horas), 2) + '">' +
+    h += '<div class="item-ped" data-i="' + idx + '">' +
+      '<div class="item-linha venda">' +
+        '<label class="f"><span>Peça</span><input class="inp" data-f="nome" value="' + esc(it.nome || '') + '" placeholder="Nome da peça"></label>' +
+        '<label class="f"><span>Qtd.</span><input class="inp num" data-f="qtd" type="number" min="1" step="1" value="' + dec(num(it.qtd), 0) + '"></label>' +
+        '<label class="f"><span>Valor unit.</span><div class="inp-group"><span class="pre">R$</span>' +
+          '<input class="inp" data-f="unitario" inputmode="decimal" value="' + dec(num(it.unitario)) + '"></div></label>' +
+        '<div class="f total-item"><span>Total</span><b data-tot-item>' + money(num(it.qtd) * num(it.unitario)) + '</b></div>' +
+        '<button type="button" class="btn btn-sm btn-danger" data-rmi="' + idx + '" title="Remover peça">✕</button>' +
+      '</div>' +
+      '<div class="item-linha producao">' +
+        '<label class="f"><span>Material</span><select class="inp" data-f="materialId">' + opM + '</select></label>' +
+        '<label class="f"><span>Gasto por peça</span><div class="inp-group">' +
+          '<input class="inp mid" style="border-radius:10px 0 0 10px" data-f="consumo" inputmode="decimal" value="' + dec(num(it.consumo), 0) + '">' +
+          '<span class="suf" data-un>' + un + '</span></div></label>' +
+        '<label class="f"><span>Impressora</span><select class="inp" data-f="impressoraId">' + opI + '</select></label>' +
+        '<label class="f"><span>Tempo por peça</span><div class="inp-group">' +
+          '<input class="inp mid" style="border-radius:10px 0 0 10px" data-f="horas" inputmode="decimal" value="' + dec(num(it.horas), 2) + '">' +
+          '<span class="suf">h</span></div></label>' +
+        '<label class="f"><span>Custo por peça <span class="hint" data-origem></span></span><div class="inp-group"><span class="pre">R$</span>' +
+          '<input class="inp" data-f="custoUnit" inputmode="decimal" value="' + dec(num(it.custoUnit)) + '"></div></label>' +
+        '<div class="f lucro-item"><span>Lucro</span><b data-lucro-item>—</b></div>' +
+      '</div>' +
       '</div>';
   });
   return h;
 }
 
 
+/* ---------- orçamento aprovado vira pedido ----------
+   Aproveita tudo o que a precificação já calculou: cliente, peças,
+   valores, material, tempo e — o mais importante — o custo por peça. */
+function acharPorNome(lista, nome) {
+  nome = (nome || '').trim().toLowerCase();
+  if (!nome) return null;
+  return lista.filter(function (x) { return (x.nome || '').toLowerCase() === nome; })[0] || null;
+}
+
+function pedidoDoOrcamento(o) {
+  var itens = (o.itens || []).map(function (it) {
+    var d = it.detalhe || {};
+    var m = acharPorNome(DB.materiais, d.material);
+    var i = acharPorNome(DB.impressoras, d.impressora);
+    return { id: uid(), nome: it.nome, tipo: it.tipo || (m ? m.tipo : 'fdm'),
+             qtd: num(it.qtd), unitario: num(it.unitario), custoUnit: num(it.custoUnit),
+             materialId: m ? m.id : null, impressoraId: i ? i.id : null,
+             consumo: num(d.consumo), horas: num(d.horas) };
+  });
+  return { id: uid(), numero: 0, orcamentoId: o.id,
+           clienteId: o.clienteId || null, cliente: o.cliente || '', contato: o.contato || '',
+           data: hoje(), entrega: '', status: 'afazer', desconto: num(o.desconto),
+           obs: o.obs || '', itens: itens, pagamentos: [] };
+}
+
+function converterOrcamento(o, root) {
+  if (!(o.itens || []).length) return toast('Este orçamento não tem itens.', 'err');
+  var jaTem = (DB.pedidos || []).filter(function (p) { return p.orcamentoId === o.id; })[0];
+  var base = pedidoDoOrcamento(o);
+  var t = totaisPedido(base);
+  var semCusto = base.itens.filter(function (i) { return num(i.custoUnit) <= 0; }).length;
+
+  modal({
+    titulo: 'Gerar pedido do orçamento #' + o.numero, ok: 'Criar pedido',
+    corpo:
+      (jaTem ? '<div class="aviso" style="margin-bottom:14px"><div><b>Este orçamento já virou o pedido #' +
+        jaTem.numero + '</b>Criar outro vai duplicar a venda.</div></div>' : '') +
+      '<div class="card" style="background:var(--surface-2);box-shadow:none;margin-bottom:16px"><div class="card-b">' +
+        '<div style="font-weight:700;margin-bottom:8px">' + esc(o.cliente || 'Sem cliente') + '</div>' +
+        base.itens.map(function (i) {
+          return '<div style="font-size:13.5px;color:var(--muted)">' + dec(num(i.qtd), 0) + '× ' + esc(i.nome) +
+                 ' — ' + money(num(i.qtd) * num(i.unitario)) + '</div>';
+        }).join('') +
+        '<div style="display:flex;gap:20px;margin-top:11px;font-size:13.5px;flex-wrap:wrap">' +
+          '<div><span style="color:var(--muted)">Total</span><br><b>' + money(t.total) + '</b></div>' +
+          '<div><span style="color:var(--muted)">Custo</span><br><b>' + money(t.custo) + '</b></div>' +
+          '<div><span style="color:var(--muted)">Lucro</span><br><b class="valor-pos">' + money(t.lucro) + '</b></div>' +
+        '</div>' +
+      '</div></div>' +
+      (semCusto ? '<div class="aviso" style="margin-bottom:14px"><div><b>' + semCusto +
+        ' peça(s) sem custo</b>O pedido calcula sozinho a partir do material e da impressora.</div></div>' : '') +
+      '<div class="row r2">' +
+        '<label class="f"><span>Data do pedido</span><input class="inp" name="data" type="date" value="' + hoje() + '"></label>' +
+        '<label class="f"><span>Entrega prevista <span class="hint">(opcional)</span></span>' +
+          '<input class="inp" name="entrega" type="date" value=""></label>' +
+      '</div>' +
+      '<label class="f" style="margin-bottom:0;display:flex;align-items:center;gap:9px">' +
+        '<input type="checkbox" name="aprovar"' + (o.status === 'aprovado' ? '' : ' checked') +
+        ' style="width:17px;height:17px"><span style="margin:0">Marcar o orçamento como aprovado</span></label>',
+    onOk: function (d) {
+      base.data = d.data || hoje();
+      base.entrega = d.entrega || '';
+      Dados.criarPedido(base, function (criado) {
+        if (d.aprovar && o.status !== 'aprovado') {
+          o.status = 'aprovado';
+          Dados.salvarOrcamento(o);
+        }
+        toast('Pedido #' + criado.numero + ' criado a partir do orçamento #' + o.numero, 'ok');
+        go('#/pedido/' + criado.id);
+      });
+    }
+  });
+}
+
 function ligarPedido(root, p) {
   var form = $('#fPed');
 
   function lerItens() {
-    return $$('.linha-item', form).map(function (el, k) {
+    return $$('.item-ped', form).map(function (el, k) {
       var base = (p.itens || [])[k] || {};
       var v = function (f) { var x = $('[data-f=' + f + ']', el); return x ? x.value : ''; };
       return { id: base.id || uid(), nome: v('nome'), tipo: (byId(DB.materiais, v('materialId')) || {}).tipo || 'fdm',
                qtd: Math.max(1, Math.round(num(v('qtd')))), unitario: num(v('unitario')),
                custoUnit: num(v('custoUnit')), materialId: v('materialId') || null,
+               impressoraId: v('impressoraId') || null,
                consumo: num(v('consumo')), horas: num(v('horas')) };
     });
   }
@@ -2379,18 +2522,56 @@ function ligarPedido(root, p) {
     $$('#fPed > .card [name]', form).forEach(function (el) { d[el.name] = el.value; });
     return d;
   }
+  /* Recalcula o custo da peça quando os dados de produção mudam.
+     Se o valor foi digitado à mão, ele é respeitado até que material,
+     impressora, gasto ou tempo mudem de novo. */
+  function recalcularCusto(el, forcar) {
+    var v = function (f) { var x = $('[data-f=' + f + ']', el); return x ? x.value : ''; };
+    var custo = custoDaPeca({ materialId: v('materialId'), impressoraId: v('impressoraId'),
+                              consumo: num(v('consumo')), horas: num(v('horas')) });
+    var campo = $('[data-f=custoUnit]', el);
+    var origem = $('[data-origem]', el);
+    if (custo === null) {
+      if (origem) origem.textContent = num(campo.value) > 0 ? '(informado)' : '';
+      return;
+    }
+    var manual = el.getAttribute('data-manual') === '1';
+    if (forcar || !manual) {
+      campo.value = dec(custo);
+      el.setAttribute('data-manual', '0');
+    }
+    if (origem) origem.textContent = (el.getAttribute('data-manual') === '1') ? '(informado)' : '(calculado)';
+  }
+
   function atualizar() {
     var prev = Object.assign({}, p, lerPedido(), { itens: lerItens(), desconto: num(lerPedido().desconto) });
     var t = totaisPedido(prev);
     $('#pedTotal').textContent = money(t.total);
+    $('#pedCusto').textContent = money(t.custo);
+    $('#pedLucro').textContent = money(t.lucro);
+    $('#pedLucro').className = t.lucro >= 0 ? 'valor-pos' : 'valor-neg';
     $('#matTotal').textContent = t.material.length
       ? t.material.map(function (m) { return dec(m.quantidade, 0) + ' ' + m.unidade + ' de ' + m.nome; }).join(' · ')
       : '—';
-    $$('.linha-item', form).forEach(function (el) {
+
+    var semCusto = 0;
+    $$('.item-ped', form).forEach(function (el, k) {
       var m = byId(DB.materiais, ($('[data-f=materialId]', el) || {}).value);
       var suf = $('[data-un]', el);
       if (suf) suf.textContent = m && m.tipo === 'resina' ? 'ml' : 'g';
+      var it = prev.itens[k] || {};
+      var totalItem = num(it.qtd) * num(it.unitario);
+      var lucroItem = totalItem - num(it.qtd) * num(it.custoUnit);
+      var elTot = $('[data-tot-item]', el), elLucro = $('[data-lucro-item]', el);
+      if (elTot) elTot.textContent = money(totalItem);
+      if (elLucro) {
+        elLucro.textContent = num(it.custoUnit) > 0 ? money(lucroItem) : '—';
+        elLucro.className = num(it.custoUnit) > 0 ? (lucroItem >= 0 ? 'valor-pos' : 'valor-neg') : '';
+      }
+      if (num(it.custoUnit) <= 0 && totalItem > 0) semCusto++;
     });
+    var alerta = $('#avisoCusto');
+    if (alerta) alerta.style.display = semCusto ? '' : 'none';
   }
   form.addEventListener('input', atualizar);
   form.addEventListener('change', atualizar);
@@ -2399,14 +2580,34 @@ function ligarPedido(root, p) {
     p.itens = lerItens();
     Object.assign(p, lerPedido(), { desconto: num(lerPedido().desconto) });
     p.itens.push({ id: uid(), nome: '', tipo: 'fdm', qtd: 1, unitario: 0, custoUnit: 0,
-                   materialId: '', consumo: 0, horas: 0 });
+                   materialId: '', impressoraId: '', consumo: 0, horas: 0 });
     $('#itensPed').innerHTML = montarItens(p);
     ligarLinhas();
     atualizar();
-    var ult = $$('.linha-item', form).pop();
+    var ult = $$('.item-ped', form).pop();
     if (ult) $('[data-f=nome]', ult).focus();
   };
   function ligarLinhas() {
+    $$('.item-ped', form).forEach(function (el) {
+      // mexeu na produção: o custo volta a ser calculado
+      ['materialId', 'impressoraId', 'consumo', 'horas'].forEach(function (f) {
+        var campo = $('[data-f=' + f + ']', el);
+        if (campo) campo.addEventListener('change', function () {
+          el.setAttribute('data-manual', '0');
+          recalcularCusto(el, true);
+          atualizar();
+        });
+      });
+      // digitou o custo: passa a valer o que ele escreveu
+      var custo = $('[data-f=custoUnit]', el);
+      if (custo) custo.addEventListener('input', function () {
+        el.setAttribute('data-manual', '1');
+        var origem = $('[data-origem]', el);
+        if (origem) origem.textContent = '(informado)';
+      });
+      if (num(custo && custo.value) <= 0) recalcularCusto(el, true);
+      else recalcularCusto(el, false);
+    });
     $$('[data-rmi]', form).forEach(function (b) {
       b.onclick = function () {
         var itens = lerItens();
