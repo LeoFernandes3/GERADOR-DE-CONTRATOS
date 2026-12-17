@@ -2,7 +2,8 @@
 //  Chaveiro 3D - PH SOUND Som e Acessórios
 //  Formato: alto-falante (subwoofer) visto de frente
 //  Impressão FDM, face plana na mesa, sem suportes.
-//  Parte: "all" (peça única), "corpo" (cor 1) ou "detalhes" (cor 2)
+//  Parte: "all" (peça única), "corpo", "letras", "ph", "parafusos"
+//         ou "detalhes" (letras + ph + parafusos juntos)
 // =============================================================
 parte = "all";
 
@@ -51,17 +52,22 @@ module base() {
 module furo_argola() {
     translate([0, R + 4, -1]) cylinder(r = furo, h = 20);
 }
-module carcaca() {                     // anel externo com parafusos
+module carcaca() {                     // anel externo
     difference() {
         cylinder(r = R, h = zf);
         translate([0, 0, -1]) cylinder(r = anel_in, h = 10);
     }
-    for (a = [25, 155, 205, 335])      // 4 parafusos nas laterais
-        rotate([0, 0, a]) translate([R - 3.3, 0, zf])
-            difference() {
-                scale([1, 1, 0.45]) sphere(r = 1.5, $fn = 32);
-                translate([0, 0, 0.3]) cube([2.2, 0.5, 2], center = true);   // fenda
-            }
+}
+module parafusos() {                   // 4 cabeças de parafuso (peça separada, só acima do anel)
+    intersection() {
+        for (a = [25, 155, 205, 335])
+            rotate([0, 0, a]) translate([R - 3.3, 0, zf])
+                difference() {
+                    scale([1, 1, 0.45]) sphere(r = 1.5, $fn = 32);
+                    translate([0, 0, 0.3]) cube([2.2, 0.5, 2], center = true);   // fenda
+                }
+        translate([0, 0, zf]) cylinder(r = R + 1, h = 5);
+    }
 }
 module suspensao() {                   // borda de borracha (surround)
     rotate_extrude() translate([anel_in - 2.3, zb]) circle(r = 2.3, $fn = 48);
@@ -89,17 +95,24 @@ module corpo() {
     }
 }
 
-// ---------- detalhes em relevo (cor 2) ----------
-module detalhes() {
+// ---------- detalhes em relevo (peças separadas para pintar) ----------
+module letras() {
     r_txt = (R + anel_in) / 2;
     translate([0, 0, zf]) linear_extrude(relevo) {
-        arc_text(txt_top, r_txt, 4.2, 4.85, true);
-        arc_text(txt_bot, r_txt, 3.3, 3.8, false);
+        arc_text(txt_top, r_txt, 4.2, 5.2, true);
+        arc_text(txt_bot, r_txt, 3.3, 4.1, false);
     }
+}
+module ph() {
     translate([0, 0, 4.8]) linear_extrude(relevo)
         offset(r = engrossar) text("PH", size = 6.2, font = fonte, halign = "center", valign = "center");
 }
 
-if (parte == "corpo")         corpo();
-else if (parte == "detalhes") detalhes();
-else { color("#1b1b1b") corpo(); color("#e3262e") detalhes(); }
+module detalhes() { letras(); ph(); parafusos(); }
+
+if      (parte == "corpo")     corpo();
+else if (parte == "letras")    letras();
+else if (parte == "ph")        ph();
+else if (parte == "parafusos") parafusos();
+else if (parte == "detalhes")  detalhes();
+else { color("#1b1b1b") corpo(); color("#e3262e") letras(); color("#e3262e") ph(); color("#c9ccd2") parafusos(); }

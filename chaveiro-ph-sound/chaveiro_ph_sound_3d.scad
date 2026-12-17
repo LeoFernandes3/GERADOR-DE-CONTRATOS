@@ -4,7 +4,8 @@
 //  ímã (T-yoke + ferrite + placa superior), carcaça com janelas,
 //  aranha, flange com parafusos, suspensão, cone, calota e terminais.
 //  Impressão FDM: em pé sobre o ímã (traseira na mesa), frente para cima.
-//  parte = "all" | "corpo" (cor 1) | "detalhes" (cor 2)
+//  parte = "all" | "corpo" | "letras" | "ph" | "parafusos" | "terminal"
+//          | "detalhes" (todas as peças de cor juntas)
 // =============================================================
 parte = "all";
 
@@ -56,12 +57,12 @@ module setor(a0, a1, r=60) {
 // ---------- ímã ----------
 module ima() {
     cylinder(r = r_bp, h = z_bp);
-    translate([0,0,z_bp]) {                       // ferrite com bordas chanfradas
+    translate([0,0,z_bp - 0.05]) {                // ferrite com bordas chanfradas (sobrepõe 0,05)
         cylinder(r1 = r_mg - 0.6, r2 = r_mg, h = 0.6);
         translate([0,0,0.6]) cylinder(r = r_mg, h = z_mg - z_bp - 1.2);
         translate([0,0,z_mg - z_bp - 0.6]) cylinder(r1 = r_mg, r2 = r_mg - 0.6, h = 0.6);
     }
-    translate([0,0,z_mg]) cylinder(r = r_tp, h = z_tp - z_mg);
+    translate([0,0,z_mg - 0.05]) cylinder(r = r_tp, h = z_tp - z_mg + 0.05);
 }
 
 // ---------- carcaça com janelas e aranha ----------
@@ -77,7 +78,7 @@ module janelas() {
 }
 module aranha() {                                 // ondulações visíveis pelas janelas
     for (z = [z_tp + 2.2, z_tp + 3.6, z_tp + 5.0])
-        translate([0,0,z]) rotate_extrude($fn = 120)
+        translate([0,0,z]) rotate([0,0,1.5]) rotate_extrude($fn = 120)
             translate([r_cesta(z) - esp, 0]) circle(r = 0.55, $fn = 16);
 }
 module cesta() {
@@ -88,7 +89,7 @@ module cesta() {
 // ---------- flange, orelha e parafusos ----------
 module flange() {
     translate([0,0,z_fl0]) cylinder(r = R_fl, h = z_fl1 - z_fl0);
-    translate([0,0,z_fl0 - 0.8]) cylinder(r1 = r_cesta(z_fl0 - 0.8), r2 = R_fl, h = 0.8);
+    translate([0,0,z_fl0 - 0.8]) cylinder(r1 = r_cesta(z_fl0 - 0.8) - 0.3, r2 = R_fl, h = 0.8);
 }
 module orelha() {
     translate([0,0,z_fl0]) linear_extrude(z_fl1 - z_fl0) hull() {
@@ -96,12 +97,15 @@ module orelha() {
         translate([0, R_fl + 4]) circle(r = 5.5);
     }
 }
-module parafusos() {
-    for (a = [25, 155, 205, 335]) rotate([0,0,a]) translate([R_fl - 3.2, 0, z_fl1])
-        difference() {
-            scale([1, 1, 0.45]) sphere(r = 1.5, $fn = 32);
-            translate([0,0,0.3]) cube([2.2, 0.5, 2], center = true);
-        }
+module parafusos() {                              // só a parte acima da flange
+    intersection() {
+        for (a = [25, 155, 205, 335]) rotate([0,0,a]) translate([R_fl - 3.2, 0, z_fl1])
+            difference() {
+                scale([1, 1, 0.45]) sphere(r = 1.5, $fn = 32);
+                translate([0,0,0.3]) cube([2.2, 0.5, 2], center = true);
+            }
+        translate([0,0,z_fl1]) cylinder(r = R_fl + 1, h = 5);
+    }
 }
 
 // ---------- frente: suspensão, cone e calota ----------
@@ -123,7 +127,7 @@ module sulcos_cone() {
 }
 module calota() {                                 // domo
     intersection() {
-        translate([0,0,z_cone_in]) cylinder(r = r_cap, h = 10);
+        translate([0,0,z_cone_in - 0.3]) cylinder(r = r_cap, h = 10.3);
         translate([0,0,z_cone_in + 4.6 - 12]) sphere(r = 12, $fn = 120);
     }
 }
@@ -153,7 +157,7 @@ module traseira_cortes() {
 module corpo() {
     difference() {
         union() {
-            ima(); cesta(); flange(); orelha(); parafusos();
+            ima(); cesta(); flange(); orelha();
             frustum(z_tp, z_fl0, -esp);                                   // miolo (traseira do cone)
             translate([0,0,z_fl0 - 0.5]) cylinder(r = r_sur, h = z_fl1 - z_fl0 + 0.5);
             suspensao();
@@ -166,16 +170,22 @@ module corpo() {
     }
     calota();
 }
-module detalhes() {
+module letras() {
     translate([0,0,z_fl1]) linear_extrude(0.8) {
         r_txt = (R_fl + r_sur) / 2;
-        arc_text(txt_top, r_txt, 4.2, 4.85, true);
-        arc_text(txt_bot, r_txt, 3.3, 3.8, false);
+        arc_text(txt_top, r_txt, 4.2, 5.2, true);
+        arc_text(txt_bot, r_txt, 3.3, 4.1, false);
     }
-    difference() { ph_calota(); calota(); }
-    terminal(2.6);                                                    // terminal + vermelho
 }
+module ph() { difference() { ph_calota(); calota(); } }
+module terminal_pos() { terminal(2.6); }                              // terminal +
+module detalhes() { letras(); ph(); parafusos(); terminal_pos(); }
 
-if (parte == "corpo")         corpo();
-else if (parte == "detalhes") detalhes();
-else { color("#1b1b1b") corpo(); color("#e3262e") detalhes(); }
+if      (parte == "corpo")     corpo();
+else if (parte == "letras")    letras();
+else if (parte == "ph")        ph();
+else if (parte == "parafusos") parafusos();
+else if (parte == "terminal")  terminal_pos();
+else if (parte == "detalhes")  detalhes();
+else { color("#1b1b1b") corpo(); color("#e3262e") letras(); color("#e3262e") ph();
+       color("#c9ccd2") parafusos(); color("#e3262e") terminal_pos(); }
