@@ -11,6 +11,7 @@ parte = "all";
 fonte   = "Liberation Sans:style=Bold";
 txt_top = "PH SOUND";
 txt_bot = "SOM E ACESSÓRIOS";
+engrossar = 0.2;   // engrossa as letras (mm por lado): traço mínimo > linha do bico 0,4
 $fn = 120;
 
 // ---------- dimensões (mm) ----------
@@ -41,7 +42,7 @@ module arc_text(s, r, size, passo, em_cima=true) {
         a = em_cima ? 90 + total/2 - pos : 270 - total/2 + pos;
         rotate([0, 0, em_cima ? a - 90 : a + 90])
             translate([0, em_cima ? r : -r])
-                text(s[i], size = size, font = fonte, halign = "center", valign = "center");
+                offset(r = engrossar) text(s[i], size = size, font = fonte, halign = "center", valign = "center");
     }
 }
 module frustum(z0, z1, off=0) {
@@ -129,7 +130,7 @@ module calota() {                                 // domo
 module ph_calota() {
     intersection() {
         translate([0,0,z_cone_in]) linear_extrude(10)
-            text("PH", size = 5.6, font = fonte, halign = "center", valign = "center");
+            offset(r = engrossar) text("PH", size = 5.6, font = fonte, halign = "center", valign = "center");
         translate([0,0,z_cone_in + 4.6 - 12]) sphere(r = 12.8, $fn = 120);
     }
 }
@@ -168,8 +169,8 @@ module corpo() {
 module detalhes() {
     translate([0,0,z_fl1]) linear_extrude(0.8) {
         r_txt = (R_fl + r_sur) / 2;
-        arc_text(txt_top, r_txt, 4.2, 4.6, true);
-        arc_text(txt_bot, r_txt, 3.3, 3.55, false);
+        arc_text(txt_top, r_txt, 4.2, 4.85, true);
+        arc_text(txt_bot, r_txt, 3.3, 3.8, false);
     }
     difference() { ph_calota(); calota(); }
     terminal(2.6);                                                    // terminal + vermelho

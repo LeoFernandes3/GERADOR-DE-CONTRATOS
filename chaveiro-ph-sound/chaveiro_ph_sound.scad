@@ -16,6 +16,7 @@ fonte    = "Liberation Sans:style=Bold";
 txt_top  = "PH SOUND";
 txt_bot  = "SOM E ACESSÓRIOS";
 furo     = 2.6;    // raio do furo da argola (5,2 mm)
+engrossar = 0.2;   // engrossa as letras (mm por lado): traço mínimo > linha do bico 0,4
 $fn = 128;
 
 // ---------- utilitários ----------
@@ -33,7 +34,7 @@ module arc_text(s, r, size, passo, em_cima=true) {
         a = em_cima ? 90 + total/2 - pos : 270 - total/2 + pos;
         rotate([0, 0, em_cima ? a - 90 : a + 90])
             translate([0, em_cima ? r : -r])
-                text(s[i], size = size, font = fonte, halign = "center", valign = "center");
+                offset(r = engrossar) text(s[i], size = size, font = fonte, halign = "center", valign = "center");
     }
 }
 
@@ -92,11 +93,11 @@ module corpo() {
 module detalhes() {
     r_txt = (R + anel_in) / 2;
     translate([0, 0, zf]) linear_extrude(relevo) {
-        arc_text(txt_top, r_txt, 4.2, 4.6, true);
-        arc_text(txt_bot, r_txt, 3.3, 3.55, false);
+        arc_text(txt_top, r_txt, 4.2, 4.85, true);
+        arc_text(txt_bot, r_txt, 3.3, 3.8, false);
     }
     translate([0, 0, 4.8]) linear_extrude(relevo)
-        text("PH", size = 6.2, font = fonte, halign = "center", valign = "center");
+        offset(r = engrossar) text("PH", size = 6.2, font = fonte, halign = "center", valign = "center");
 }
 
 if (parte == "corpo")         corpo();
